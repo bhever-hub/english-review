@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>英语复习 · 单词翻译与课文完形</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --ink: #111;
+  --paper: #fff;
+  --bg: #f6f6f3;
+  --muted: #5a5a5a;
+  --line: #111;
+  --green: #0a7a3b;
+  --green-bg: #e8f6ed;
+  --red: #c02428;
+  --red-bg: #fdeceb;
+  --warn-bg: #fff3c4;
+  --radius: 14px;
+  --shadow: 3px 3px 0 #111;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px; }
+
+/* 首页 */
+.top { padding: 6px 2px 14px; }
+.brand-row { display: flex; align-items: center; gap: 10px; }
+.logo { width: 38px; height: 38px; display: grid; place-items: center; background: #111; color: #fff; font-weight: 800; font-size: 20px; border-radius: 10px; flex: none; }
+.brand { font-size: 1.65rem; margin: 0; letter-spacing: .02em; font-weight: 800; }
+.tagline { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 16px; }
+.stat { background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+.stat b { display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
+.stat span { font-size: .78rem; color: var(--muted); }
+.range-list { display: grid; gap: 12px; margin-bottom: 16px; }
+.range { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 18px; text-align: left; background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; box-shadow: var(--shadow); transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
+.range:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #111; }
+.range:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+.range.primary { background: #111; color: #fff; }
+.range.primary .r-sub { color: #d6d6d6; }
+.range:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+.range-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.r-title { font-size: 1.18rem; font-weight: 800; }
+.r-sub { font-size: .84rem; color: var(--muted); }
+.arrow { font-size: 1.4rem; font-weight: 700; flex: none; }
+.sec-title { font-size: 1.05rem; margin: 22px 0 10px; letter-spacing: .04em; }
+.grp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .88rem; font-weight: 700; margin: 16px 2px 8px; }
+.grp-sum { font-weight: 500; color: var(--muted); font-size: .8rem; text-align: right; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.group-btn { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px 14px; text-align: left; background: var(--paper); border: 2px solid var(--line); border-radius: 12px; cursor: pointer; min-height: 92px; transition: background .12s, color .12s; }
+.group-btn:hover { background: #111; color: #fff; }
+.group-btn:hover .g-meta { color: #d6d6d6; }
+.group-btn:hover .g-meta .arrow { color: #fff; }
+.g-title { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.g-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); font-size: .8rem; }
+.card { background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 14px 0; }
+details.card > summary { cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 700; list-style: none; }
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary::after { content: '＋'; font-weight: 700; flex: none; }
+details.card[open] > summary::after { content: '－'; }
+.sum-hint { font-weight: 400; color: var(--muted); font-size: .8rem; margin-left: auto; }
+.wrong-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.wrong-list li { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px dashed #bbb; }
+.wl-text { min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.wl-text b { font-size: 1rem; overflow-wrap: anywhere; }
+.wl-pos { font-size: .75rem; border: 1px solid #999; border-radius: 999px; padding: 0 7px; color: var(--muted); white-space: nowrap; }
+.wl-g { width: 100%; font-size: .86rem; color: #333; overflow-wrap: anywhere; }
+.wl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+.wl-n { font-size: .75rem; color: var(--red); white-space: nowrap; }
+.mini { font-size: .78rem; padding: 3px 9px; border: 1.5px solid #111; background: #fff; border-radius: 999px; cursor: pointer; }
+.mini:hover { background: #111; color: #fff; }
+.wb-actions { margin-top: 10px; display: flex; justify-content: flex-end; }
+.danger-btn { padding: 8px 14px; border: 2px solid var(--red); color: var(--red); background: #fff; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.danger-btn:hover { background: var(--red); color: #fff; }
+.pending-body { margin-top: 10px; font-size: .86rem; }
+.pending-item { padding: 10px 0; border-top: 1px dashed #bbb; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 4px; }
+.pending-item code { background: #111; color: #fff; padding: 1px 6px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.small { font-size: .8rem; color: var(--muted); }
+.home-foot { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.text-btn { background: none; border: none; text-decoration: underline; cursor: pointer; font-size: .88rem; padding: 6px 8px; color: #111; }
+.text-btn:hover { background: #111; color: #fff; border-radius: 6px; }
+
+/* 答题 */
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.ghost { background: #fff; border: 2px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: .85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ghost:hover:not(:disabled) { background: #111; color: #fff; }
+.quiz-mode { font-weight: 800; font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; text-align: center; }
+.quiz-top > .quiz-mode:only-child, .quiz-top > span { flex: none; }
+.progress-wrap { margin-bottom: 12px; }
+.progress-row { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; margin-bottom: 6px; flex-wrap: wrap; }
+.progress-row b { font-weight: 800; }
+.bar { height: 10px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); overflow: hidden; }
+.bar i { display: block; height: 100%; background: #111; transition: width .2s ease; }
+.question-card { padding: 18px 16px 20px; box-shadow: var(--shadow); }
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 24px; }
+.chip { font-size: .76rem; border: 1.5px solid #111; border-radius: 999px; padding: 1px 9px; background: #fff; font-weight: 600; white-space: nowrap; }
+.chip.soft { border-color: #999; color: var(--muted); font-weight: 500; }
+.chip.warn { background: var(--warn-bg); border-color: #111; }
+.word { margin: 14px 0 2px; font-size: clamp(2.1rem, 9vw, 3.4rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; word-break: break-word; }
+.word.len-m { font-size: clamp(1.45rem, 6vw, 2.3rem); line-height: 1.2; }
+.word.len-l { font-size: clamp(1.05rem, 4.4vw, 1.55rem); line-height: 1.35; }
+.pron { color: var(--muted); font-size: 1rem; margin: 2px 0 0; overflow-wrap: anywhere; }
+.ocr-note { font-size: .76rem; color: #6b5a00; background: #fff8d8; border-left: 3px solid #b89b00; padding: 4px 8px; margin: 10px 0 0; border-radius: 0 6px 6px 0; }
+.prompt { margin: 16px 0 10px; font-size: .92rem; font-weight: 700; color: #333; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 13px 14px; background: var(--paper); border: 2px solid var(--line); border-radius: 12px; cursor: pointer; min-height: 56px; transition: background .1s, transform .06s; }
+.opt:hover:not(:disabled) { background: #f0f0ed; }
+.opt:active:not(:disabled) { transform: translateY(1px); }
+.opt .key { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: #111; color: #fff; font-size: .85rem; font-weight: 800; }
+.opt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.45; }
+.opt .mark { flex: none; width: 24px; text-align: center; font-weight: 800; font-size: 1.1rem; }
+.opt.correct { border-color: var(--green); background: var(--green-bg); color: #064b24; }
+.opt.correct .key { background: var(--green); }
+.opt.correct .mark { color: var(--green); }
+.opt.wrong { border-color: var(--red); background: var(--red-bg); color: #7d1417; }
+.opt.wrong .key { background: var(--red); }
+.opt.wrong .mark { color: var(--red); }
+.opt.dim { opacity: .55; }
+.opt:disabled { cursor: default; opacity: 1; }
+.opt.dim:disabled { opacity: .55; }
+.feedback { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); font-size: .9rem; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.feedback.ok { border-color: var(--green); background: var(--green-bg); color: #064b24; }
+.feedback.bad { border-color: var(--red); background: var(--red-bg); color: #7d1417; }
+.feedback b { font-size: 1rem; }
+.next-btn { margin-top: 14px; width: 100%; padding: 14px 18px; border-radius: 12px; border: 2px solid var(--line); font-weight: 800; font-size: 1.05rem; cursor: pointer; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.next-btn:hover { background: #2b2b2b; }
+.enter-hint { font-size: .7rem; font-weight: 600; border: 1px solid #888; border-radius: 5px; padding: 1px 6px; color: #ddd; }
+.hint { margin: 12px 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
+.big { padding: 13px 18px; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; border: 2px solid #111; background: #fff; color: #111; }
+.big.primary { background: #111; color: #fff; }
+.big:hover:not(:disabled) { filter: brightness(.92); }
+.big:disabled, .next-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 结果 */
+.result-card { text-align: center; padding: 26px 18px 24px; box-shadow: var(--shadow); }
+.result-score { font-size: clamp(2.6rem, 12vw, 4rem); font-weight: 800; line-height: 1.05; }
+.result-title { font-size: 1.35rem; margin: 8px 0 2px; }
+.result-range { color: var(--muted); font-size: .88rem; margin: 0 0 16px; overflow-wrap: anywhere; }
+.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.result-note { font-size: .86rem; color: #333; margin: 4px 0 16px; overflow-wrap: anywhere; }
+.result-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+
+/* 提示条 */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); width: max-content; max-width: 90vw; background: #111; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: .86rem; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 10; text-align: center; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 620px) {
+  .wrap { padding: 14px 12px 40px; }
+  .grid { grid-template-columns: 1fr; }
+  .group-btn { min-height: 0; flex-direction: row; align-items: center; }
+  .group-btn .g-meta { flex-direction: row; align-items: center; gap: 6px; flex: none; }
+  .stats { gap: 6px; }
+  .stat { padding: 8px 4px; }
+  .stat b { font-size: 1.15rem; }
+  .quiz-top .ghost { padding: 6px 9px; font-size: .78rem; }
+  .question-card { padding: 14px 12px 16px; box-shadow: 2px 2px 0 #111; }
+  .opt { padding: 12px; gap: 8px; }
+  .range { padding: 14px; }
+  .wrong-list li { flex-direction: column; }
+  .wl-right { flex-direction: row; align-items: center; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+[hidden] { display: none !important; }
+.site-header { margin-bottom: 20px; }
+.site-header .brand-row { margin: 4px 0 14px; }
+.mode-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; border: 2px solid var(--line); border-radius: 13px; background: var(--paper); }
+.mode-nav button { min-height: 44px; border: 0; border-radius: 8px; background: var(--paper); font-weight: 700; cursor: pointer; }
+.mode-nav button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+.cloze-header h2, .cloze-picker h2 { margin: 0 0 6px; line-height: 1.25; overflow-wrap: anywhere; }
+.cloze-picker .tagline { margin: 0 0 16px; }
+.cloze-header .quiz-top { flex-wrap: wrap; }
+.passage-text { padding: 12px clamp(12px, 4vw, 24px); overflow-wrap: anywhere; }
+.passage-text p { margin: .55em 0 1em; line-height: 1.85; }
+.para-no { display: inline-block; margin-right: .55em; color: var(--muted); font-size: .75em; font-variant-numeric: tabular-nums; }
+.blank { vertical-align: baseline; min-height: 36px; min-width: 66px; max-width: 100%; margin: 2px 1px; padding: 0 7px; border: 1px solid var(--ink); border-bottom-width: 2px; border-radius: 6px; line-height: 1.3; background: var(--paper); cursor: pointer; overflow-wrap: anywhere; }
+.blank:hover { box-shadow: 0 0 0 1px currentColor; }
+.blank-index { color: var(--muted); font-size: .72em; font-variant-numeric: tabular-nums; }
+.blank.correct { background: var(--green-bg); border-color: var(--green); color: #064b24; }
+.blank.wrong { background: var(--red-bg); border-color: var(--red); color: #7d1417; }
+.blank-mark { margin-right: .3em; }
+.cloze-summary { scroll-margin-top: 12px; }
+.cloze-summary p { margin: 0; }
+.cloze-review { margin: 12px 0 0; padding-left: 1.35em; }
+.cloze-review li + li { margin-top: 5px; }
+.cloze-review button { text-align: left; }
+.cloze-dialog { width: min(36rem, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto; margin: auto; padding: 16px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+.cloze-dialog::backdrop { background: #0008; }
+.cloze-dialog h2 { font-size: 1.15rem; margin: 0; }
+.cloze-dialog .ghost { min-height: 44px; }
+.cloze-context { margin: 0 0 12px; padding: 8px 10px; border-left: 3px solid var(--ink); background: var(--bg); overflow-wrap: anywhere; }
+.cloze-context mark { background: var(--ink); color: var(--paper); padding: 1px 4px; border-radius: 3px; }
+.cloze-dialog .opt { min-height: 44px; padding: 7px 10px; }
+.cloze-dialog .options { gap: 6px; }
+.cloze-dialog .opt.dim:disabled { opacity: .75; }
+.cloze-dialog .feedback { margin-top: 8px; }
+.cloze-dialog .next-btn { margin-top: 8px; padding: 10px; }
+@media (max-width: 620px) {
+  .site-header { margin-bottom: 14px; }
+  .cloze-dialog { padding: 11px; }
+  .blank { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="brand-row"><span class="logo" aria-hidden="true">英</span><h1 class="brand">英语复习</h1></div>
+    <nav class="mode-nav" aria-label="练习模式">
+      <button type="button" data-mode="words" aria-controls="app" aria-pressed="true">单词翻译</button>
+      <button type="button" data-mode="cloze" aria-controls="cloze" aria-pressed="false">完形填空</button>
+    </nav>
+  </header>
+  <div id="app"></div>
+  <main id="cloze" hidden></main>
+</div>
+<dialog class="cloze-dialog" id="cloze-dialog" aria-labelledby="cloze-dialog-title">
+  <header class="quiz-top">
+    <h2 id="cloze-dialog-title"></h2>
+    <button type="button" class="ghost" data-dialog="close">关闭</button>
+  </header>
+  <div id="cloze-dialog-body"></div>
+</dialog>
+<noscript>请启用 JavaScript 后开始练习。</noscript>
+<script id="app-script">
+'use strict';
+
+/* 数据由 data/required_words.json + data/vocab.json 整理生成并内嵌，离线可用 */
+const DATA = {"meta":{"totalEntries":291,"quizCount":289,"pendingCount":2,"tableCount":10,"generatedFrom":"data/required_words.json + data/vocab.json"},"tables":[{"i":0,"id":"catching_crabs","title":"Catching crabs","noText":false,"entries":38,"quiz":38},{"i":1,"id":"the_passage_to_adulthood","title":"The passage to adulthood","noText":true,"entries":13,"quiz":13},{"i":2,"id":"life_in_the_lanes","title":"Life in the lanes","noText":false,"entries":31,"quiz":31},{"i":3,"id":"adventures_of_a_lifetime","title":"Adventures of a lifetime","noText":true,"entries":6,"quiz":6},{"i":4,"id":"is_social_media_good_for_us","title":"Is social media good for us?","noText":false,"entries":32,"quiz":32},{"i":5,"id":"social_media_literacy_five_key_concepts","title":"Social media literacy: The five key concepts","noText":true,"entries":13,"quiz":11},{"i":6,"id":"the_beautiful_blue_danube","title":"The beautiful blue Danube","noText":false,"entries":60,"quiz":60},{"i":7,"id":"sailing_the_ocean_of_stars","title":"Sailing the ocean of stars","noText":false,"entries":44,"quiz":44},{"i":8,"id":"apollo_13","title":"Apollo 13","noText":true,"entries":15,"quiz":15},{"i":9,"id":"meeting_poverty_head_on","title":"Meeting poverty head-on","noText":true,"entries":39,"quiz":39}],"words":[{"id":"catching_crabs_nw_01","w":"idle","p":"a.","ph":"/ˈaɪdl/","t":0,"sec":"New words","g":"空闲的；懒惰的；懒散的","ocr":false,"partial":false},{"id":"catching_crabs_nw_02","w":"preceding","p":"a.","ph":"/prɪˈsiːdɪŋ/","t":0,"sec":"New words","g":"在前的；在先的；前面的","ocr":false,"partial":false},{"id":"catching_crabs_nw_03","w":"attendance","p":"n.","ph":"/əˈtendəns/","t":0,"sec":"New words","g":"出席人数","ocr":false,"partial":false},{"id":"catching_crabs_nw_04","w":"steeply","p":"ad.","ph":"/ˈstiːpli/","t":0,"sec":"New words","g":"（增加或减少）大幅度地，急剧地","ocr":false,"partial":false},{"id":"catching_crabs_nw_05","w":"costly","p":"a.","ph":"/ˈkɒstli/","t":0,"sec":"New words","g":"代价高的；损失大的；昂贵的；（尤指）花太多钱的","ocr":false,"partial":false},{"id":"catching_crabs_nw_06","w":"humiliation","p":"n.","ph":"/hjuːˌmɪliˈeɪʃən/","t":0,"sec":"New words","g":"丢脸；羞辱","ocr":false,"partial":false},{"id":"catching_crabs_nw_07","w":"fierce","p":"a.","ph":"/fɪəs/","t":0,"sec":"New words","g":"激烈的","ocr":false,"partial":false},{"id":"catching_crabs_nw_08","w":"secure","p":"vt.","ph":"/sɪˈkjʊə/","t":0,"sec":"New words","g":"（先指经过大量努力）获得，得到","ocr":false,"partial":false},{"id":"catching_crabs_nw_09","w":"mortgage","p":"n.","ph":"/ˈmɔːgɪdʒ/","t":0,"sec":"New words","g":"抵押贷款；按揭","ocr":false,"partial":false},{"id":"catching_crabs_nw_10","w":"promotion","p":"n.","ph":"/prəˈməʊʃən/","t":0,"sec":"New words","g":"提升；晋升","ocr":false,"partial":false},{"id":"catching_crabs_nw_11","w":"customary","p":"a.","ph":"/ˈkʌstəməri/","t":0,"sec":"New words","g":"（人的行为）习惯性的；惯例的；合乎习俗的","ocr":false,"partial":false},{"id":"catching_crabs_nw_12","w":"inevitably","p":"ad.","ph":"/ɪˈnevɪtəbli/","t":0,"sec":"New words","g":"不可避免地","ocr":false,"partial":false},{"id":"catching_crabs_nw_13","w":"criticize","p":"vt.","ph":"/ˈkrɪtɪsaɪz/","t":0,"sec":"New words","g":"批评；指责","ocr":false,"partial":false},{"id":"catching_crabs_nw_14","w":"lawyer","p":"n.","ph":"/ˈlɔːjə/","t":0,"sec":"New words","g":"律师","ocr":false,"partial":false},{"id":"catching_crabs_nw_15","w":"instinctively","p":"ad.","ph":"/ɪnˈstɪŋktɪvli/","t":0,"sec":"New words","g":"本能地","ocr":false,"partial":false},{"id":"catching_crabs_nw_16","w":"brace","p":"vi.","ph":"/breɪs/","t":0,"sec":"New words","g":"准备迎接（令人不快的事）","ocr":false,"partial":false},{"id":"catching_crabs_nw_17","w":"resistance","p":"n.","ph":"/rɪˈzɪstəns/","t":0,"sec":"New words","g":"（对新观念或改变的）反对；抗拒","ocr":false,"partial":false},{"id":"catching_crabs_nw_18","w":"dismiss","p":"vt.","ph":"/dɪsˈmɪs/","t":0,"sec":"New words","g":"拒绝考虑；不理会","ocr":true,"partial":false},{"id":"catching_crabs_nw_19","w":"impulsive","p":"a.","ph":"/ɪmˈpʌlsɪv/","t":0,"sec":"New words","g":"冲动的；草率的","ocr":false,"partial":false},{"id":"catching_crabs_nw_20","w":"motorboat","p":"n.","ph":"/ˈməʊtəbəʊt/","t":0,"sec":"New words","g":"摩托艇；汽艇","ocr":false,"partial":false},{"id":"catching_crabs_nw_21","w":"moor","p":"v.","ph":"/mʊə/","t":0,"sec":"New words","g":"系泊；（使）停泊","ocr":false,"partial":false},{"id":"catching_crabs_nw_22","w":"estuary","p":"n.","ph":"/ˈestʃuəri/","t":0,"sec":"New words","g":"河口","ocr":false,"partial":false},{"id":"catching_crabs_nw_23","w":"surf","p":"n. / v.","ph":"/sɜːf/","t":0,"sec":"New words","g":"拍岸的浪花；冲浪","ocr":false,"partial":false},{"id":"catching_crabs_nw_24","w":"mesh","p":"n.","ph":"/meʃ/","t":0,"sec":"New words","g":"（用线或金属丝编织的）网状（织）物；网","ocr":false,"partial":false},{"id":"catching_crabs_nw_25","w":"haul","p":"vt.","ph":"/hɔːl/","t":0,"sec":"New words","g":"拖；拉","ocr":false,"partial":false},{"id":"catching_crabs_nw_26","w":"cage","p":"n.","ph":"/keɪdʒ/","t":0,"sec":"New words","g":"笼子","ocr":false,"partial":false},{"id":"catching_crabs_nw_27","w":"deck","p":"n.","ph":"/dek/","t":0,"sec":"New words","g":"甲板","ocr":false,"partial":false},{"id":"catching_crabs_nw_28","w":"trap","p":"n.","ph":"/træp/","t":0,"sec":"New words","g":"（捕捉动物的）夹子，罗网，陷阱","ocr":true,"partial":false},{"id":"catching_crabs_nw_29","w":"brim","p":"vi.","ph":"/brɪm/","t":0,"sec":"New words","g":"充满（某种物质或情感）","ocr":false,"partial":false},{"id":"catching_crabs_nw_30","w":"dozen","p":"number","ph":"/ˈdʌzən/","t":0,"sec":"New words","g":"许多；一打（12个）","ocr":true,"partial":false},{"id":"catching_crabs_nw_31","w":"lengthy","p":"a.","ph":"/ˈleŋθi/","t":0,"sec":"New words","g":"长时间的；过长的","ocr":false,"partial":false},{"id":"catching_crabs_nw_32","w":"acceptance","p":"n.","ph":"/əkˈseptəns/","t":0,"sec":"New words","g":"（对无法改变之事的）承受；接受（礼物、邀请、建议等）","ocr":true,"partial":false},{"id":"catching_crabs_nw_33","w":"clarity","p":"n.","ph":"/ˈklærəti/","t":0,"sec":"New words","g":"清晰的思维（理解或记忆）能力；清楚；明确","ocr":true,"partial":false},{"id":"catching_crabs_nw_34","w":"contented","p":"a.","ph":"/kənˈtentɪd/","t":0,"sec":"New words","g":"满意的；满足的","ocr":true,"partial":false},{"id":"catching_crabs_ph_01","w":"at the back of sb.'s mind","p":"phrase","ph":"","t":0,"sec":"Phrases","g":"内心中觉得；下意识地觉得","ocr":false,"partial":false},{"id":"catching_crabs_ph_02","w":"set off","p":"phrase","ph":"","t":0,"sec":"Phrases","g":"出发；启程","ocr":false,"partial":false},{"id":"catching_crabs_ph_03","w":"sb. can't / couldn't be bothered (to do sth.)","p":"phrase","ph":"","t":0,"sec":"Phrases","g":"不想费心（做某事）；没兴趣（做某事）","ocr":false,"partial":false},{"id":"catching_crabs_ph_04","w":"reach out","p":"phrase","ph":"","t":0,"sec":"Phrases","g":"伸手去摸；伸手去拿","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_01","w":"adulthood","p":"n.","ph":"/ˈædʌlthʊd/","t":1,"sec":"New words","g":"成年","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_02","w":"rite of passage","p":"n.","ph":"/raɪt/","t":1,"sec":"New words","g":"（标志人生重要阶段的）重大事件","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_03","w":"universally","p":"ad.","ph":"/ˌjuːnɪˈvɜːsəli/","t":1,"sec":"New words","g":"全体地","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_04","w":"passage","p":"n.","ph":"","t":1,"sec":"New words","g":"过渡","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_05","w":"fulfilling","p":"a.","ph":"","t":1,"sec":"New words","g":"令人满意的","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_06","w":"prom","p":"n.","ph":"/prɒm/","t":1,"sec":"New words","g":"（常在学年末举行的）高中生正式舞会","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_07","w":"diving","p":"n.","ph":"/ˈdaɪvɪŋ/","t":1,"sec":"New words","g":"（头和胳膊先入水的）跳水；（使用特种呼吸辅助装备的）潜水","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_08","w":"bungee jumping","p":"n.","ph":"/ˈbʌndʒi/","t":1,"sec":"New words","g":"蹦极跳","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_09","w":"vine","p":"n.","ph":"/vaɪn/","t":1,"sec":"New words","g":"攀缘植物；蔓生植物","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_10","w":"walkabout","p":"n.","ph":"/ˈwɔːkəbaʊt/","t":1,"sec":"New words","g":"（澳大利亚土著为回归传统生活而进行的）短期丛林漫游","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_11","w":"ancestor","p":"n.","ph":"/ˈænsestə/","t":1,"sec":"New words","g":"祖先","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_12","w":"route","p":"n.","ph":"/ruːt/","t":1,"sec":"New words","g":"路线","ocr":false,"partial":false},{"id":"the_passage_to_adulthood_nw_13","w":"penetrate","p":"v.","ph":"/ˈpenətreɪt/","t":1,"sec":"New words","g":"洞察；了解；深入研究","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_01","w":"blend","p":"n. / v.","ph":"/blend/","t":2,"sec":"New words","g":"（不同事物的）融合；融合；混合","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_02","w":"modernity","p":"n.","ph":"/məˈdɜːnəti/","t":2,"sec":"New words","g":"现代性","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_03","w":"renovate","p":"vt.","ph":"/ˈrenəveɪt/","t":2,"sec":"New words","g":"修复，翻新（建筑物或家具）","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_04","w":"dense","p":"a.","ph":"/dens/","t":2,"sec":"New words","g":"密集的；茂密的；稠密的","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_05","w":"alley","p":"n.","ph":"/ˈæli/","t":2,"sec":"New words","g":"小巷；胡同","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_06","w":"accommodation","p":"n.","ph":"/əˌkɒməˈdeɪʃn/","t":2,"sec":"New words","g":"住处；工作场所","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_07","w":"greet","p":"vt.","ph":"/ɡriːt/","t":2,"sec":"New words","g":"最先被……感觉到；映入……眼帘；呈现在……面前；同……打招呼；迎接","ocr":true,"partial":false},{"id":"life_in_the_lanes_nw_08","w":"subtropical","p":"a.","ph":"/ˌsʌbˈtrɒpɪkəl/","t":2,"sec":"New words","g":"亚热带的","ocr":true,"partial":false},{"id":"life_in_the_lanes_nw_09","w":"humid","p":"a.","ph":"/ˈhjuːmɪd/","t":2,"sec":"New words","g":"（天气）潮湿（炎热）的","ocr":true,"partial":false},{"id":"life_in_the_lanes_nw_10","w":"bustle","p":"n. / v.","ph":"/ˈbʌsl/","t":2,"sec":"New words","g":"忙碌；喧闹；忙乱","ocr":true,"partial":true},{"id":"life_in_the_lanes_nw_11","w":"chaos","p":"n.","ph":"/ˈkeɪɒs/","t":2,"sec":"New words","g":"混乱；杂乱","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_12","w":"resident","p":"n.","ph":"/ˈrezɪdənt/","t":2,"sec":"New words","g":"居民；住户","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_13","w":"laundry","p":"n.","ph":"/ˈlɔːndri/","t":2,"sec":"New words","g":"待洗的衣物","ocr":true,"partial":true},{"id":"life_in_the_lanes_nw_14","w":"chop","p":"vt.","ph":"/tʃɒp/","t":2,"sec":"New words","g":"切；砍","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_15","w":"consist","p":"v.","ph":"/kənˈsɪst/","t":2,"sec":"New words","g":"由……组成；由……构成","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_16","w":"retirement","p":"n.","ph":"/rɪˈtaɪəmənt/","t":2,"sec":"New words","g":"退休生活；退休；退职；退休年龄","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_17","w":"stroll","p":"vi.","ph":"/strəʊl/","t":2,"sec":"New words","g":"散步；漫步；溜达","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_18","w":"dialect","p":"n.","ph":"/ˈdaɪəlekt/","t":2,"sec":"New words","g":"方言","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_19","w":"stringed","p":"a.","ph":"/strɪŋd/","t":2,"sec":"New words","g":"有弦的","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_20","w":"wooden","p":"a.","ph":"/ˈwʊdn/","t":2,"sec":"New words","g":"木质的","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_21","w":"expressive","p":"a.","ph":"/ɪkˈspresɪv/","t":2,"sec":"New words","g":"富于感情的；明确表露想法的","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_22","w":"fragrant","p":"a.","ph":"/ˈfreɪɡrənt/","t":2,"sec":"New words","g":"香的；芳香的","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_23","w":"garlic","p":"n.","ph":"/ˈɡɑːlɪk/","t":2,"sec":"New words","g":"（大）蒜","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_24","w":"ginger","p":"n.","ph":"/ˈdʒɪndʒə/","t":2,"sec":"New words","g":"姜；姜粉","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_25","w":"digestion","p":"n.","ph":"/daɪˈdʒestʃən/","t":2,"sec":"New words","g":"消化（过程）","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_26","w":"dizzying","p":"a.","ph":"/ˈdɪziɪŋ/","t":2,"sec":"New words","g":"令人眼花缭乱的；使人眩晕的；让人头昏眼花的","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_27","w":"blooming","p":"a.","ph":"/ˈbluːmɪŋ/","t":2,"sec":"New words","g":"有花的；开着花的","ocr":false,"partial":false},{"id":"life_in_the_lanes_nw_28","w":"people watch","p":"vi.","ph":"","t":2,"sec":"New words","g":"（尤其在公共场合）花时间观察别人","ocr":false,"partial":false},{"id":"life_in_the_lanes_ph_01","w":"the likes of","p":"phrase","ph":"","t":2,"sec":"Phrases","g":"那样的人或物；那种人或物","ocr":false,"partial":false},{"id":"life_in_the_lanes_ph_02","w":"be tucked away","p":"phrase","ph":"","t":2,"sec":"Phrases","g":"（某处所）位于安静之地","ocr":false,"partial":false},{"id":"life_in_the_lanes_ph_03","w":"hustle and bustle","p":"phrase","ph":"","t":2,"sec":"Phrases","g":"喧闹嘈杂","ocr":false,"partial":false},{"id":"adventures_of_a_lifetime_nw_01","w":"lava","p":"n.","ph":"/ˈlɑːvə/","t":3,"sec":"New words","g":"（火山喷出的）岩浆，熔岩；火山岩","ocr":false,"partial":false},{"id":"adventures_of_a_lifetime_nw_02","w":"cave","p":"n.","ph":"/keɪv/","t":3,"sec":"New words","g":"洞穴；岩洞；窑洞","ocr":false,"partial":false},{"id":"adventures_of_a_lifetime_nw_03","w":"Icelandic","p":"a.","ph":"/aɪsˈlændɪk/","t":3,"sec":"New words","g":"冰岛的；冰岛人的；冰岛语的","ocr":false,"partial":false},{"id":"adventures_of_a_lifetime_nw_04","w":"lava tube","p":"n.","ph":"/tjuːb/","t":3,"sec":"New words","g":"熔岩隧道","ocr":false,"partial":false},{"id":"adventures_of_a_lifetime_nw_05","w":"tunnel","p":"n.","ph":"/ˈtʌnl/","t":3,"sec":"New words","g":"隧道；地道；坑道","ocr":false,"partial":false},{"id":"adventures_of_a_lifetime_nw_06","w":"extraordinary","p":"a.","ph":"/ɪkˈstrɔːdnri/","t":3,"sec":"New words","g":"非凡的；出色的；异乎寻常的；令人惊奇的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_01","w":"scroll","p":"v. / n.","ph":"/skrəʊl/","t":4,"sec":"New words","g":"（计算机屏幕上的信息）上下滚动；滚屏；以滚动读；（用于正式文件书写的）卷轴；卷轴","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_02","w":"cement","p":"vt. / n.","ph":"/sɪˈment/","t":4,"sec":"New words","g":"加强；巩固；水泥","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_03","w":"inauthentic","p":"a.","ph":"/ˌɪnɔːˈθentɪk/","t":4,"sec":"New words","g":"假的；不可信的；不可靠的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_04","w":"bombard","p":"vt.","ph":"/bɒmˈbɑːd/","t":4,"sec":"New words","g":"轰炸般对待（如大肆批评、连珠炮似的提问、大量提供信息）；（用炮火长时间）轰炸","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_05","w":"uneasy","p":"a.","ph":"/ʌnˈiːzi/","t":4,"sec":"New words","g":"心神不安的；不自在的；忧虑的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_06","w":"uncommon","p":"a.","ph":"/ʌnˈkɒmən/","t":4,"sec":"New words","g":"罕见的；不平常的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_07","w":"anonymously","p":"ad.","ph":"/əˈnɒnɪməsli/","t":4,"sec":"New words","g":"匿名地","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_08","w":"troll","p":"n.","ph":"/trəʊl/","t":4,"sec":"New words","g":"\"钓鱼者\"；引战者，喷子（仅仅为了引起别人的回应而在网络上发布攻击性或令人反感的内容的人）","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_09","w":"malicious","p":"a.","ph":"/məˈlɪʃəs/","t":4,"sec":"New words","g":"怀有恶意的；恶毒的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_10","w":"fake","p":"a. / n.","ph":"/feɪk/","t":4,"sec":"New words","g":"假的；假冒的；赝品；假货","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_11","w":"intention","p":"n.","ph":"/ɪnˈtenʃn/","t":4,"sec":"New words","g":"打算；意图；目的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_12","w":"disrupt","p":"vt.","ph":"/dɪsˈrʌpt/","t":4,"sec":"New words","g":"扰乱；使混乱","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_13","w":"provoke","p":"vt.","ph":"/prəˈvəʊk/","t":4,"sec":"New words","g":"激起；引起","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_14","w":"cyberbullying","p":"n.","ph":"/ˈsaɪbəˌbʊliɪŋ/","t":4,"sec":"New words","g":"网络霸凌","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_15","w":"membership","p":"n.","ph":"/ˈmembəʃɪp/","t":4,"sec":"New words","g":"会员资格；成员资格","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_16","w":"snowdrift","p":"n.","ph":"/ˈsnəʊdrɪft/","t":4,"sec":"New words","g":"（风吹成的）雪堆","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_17","w":"interpersonal","p":"a.","ph":"/ˌɪntəˈpɜːsnəl/","t":4,"sec":"New words","g":"人与人之间的；人际关系的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_18","w":"establishment","p":"n.","ph":"/ɪˈstæblɪʃmənt/","t":4,"sec":"New words","g":"建立；设立；机构，单位（尤指企业、商店等）","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_19","w":"ephemeral","p":"a.","ph":"/ɪˈfemərəl/","t":4,"sec":"New words","g":"短暂的；只流行一时的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_20","w":"unexpectedly","p":"ad.","ph":"/ˌʌnɪkˈspektɪdli/","t":4,"sec":"New words","g":"意想不到地","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_21","w":"gardener","p":"n.","ph":"/ˈɡɑːdnə/","t":4,"sec":"New words","g":"园艺工人；园丁；花匠","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_22","w":"statistical","p":"a.","ph":"/stəˈtɪstɪkəl/","t":4,"sec":"New words","g":"统计（学）的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_23","w":"consult","p":"vt. / v.","ph":"/kənˈsʌlt/","t":4,"sec":"New words","g":"查阅；咨询；请教","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_24","w":"slim","p":"a.","ph":"/slɪm/","t":4,"sec":"New words","g":"（数量或数字）微小的；苗条的；修长的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_25","w":"enlightening","p":"a.","ph":"/ɪnˈlaɪtnɪŋ/","t":4,"sec":"New words","g":"启迪的；使人增进知识的；令人豁然开朗的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_26","w":"collaborate","p":"vi.","ph":"/kəˈlæbəreɪt/","t":4,"sec":"New words","g":"合作；协作","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_27","w":"Kenyan","p":"a. / n.","ph":"/ˈkenjən/","t":4,"sec":"New words","g":"肯尼亚的；肯尼亚人的；肯尼亚人","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_28","w":"swift","p":"a.","ph":"/swɪft/","t":4,"sec":"New words","g":"迅速的；立刻的","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_29","w":"initiate","p":"vt.","ph":"/ɪˈnɪʃieɪt/","t":4,"sec":"New words","g":"开始实施；发起（重要的事，如正式的程序或新计划）","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_30","w":"link","p":"vt.","ph":"/lɪŋk/","t":4,"sec":"New words","g":"连接；联系","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_31","w":"interact","p":"vi.","ph":"/ˌɪntərˈækt/","t":4,"sec":"New words","g":"交流；交往；互相往来","ocr":false,"partial":false},{"id":"is_social_media_good_for_us_nw_32","w":"follower","p":"n.","ph":"/ˈfɒləʊə/","t":4,"sec":"New words","g":"粉丝；关注者；支持者；追随者","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_01","w":"creator","p":"n.","ph":"/kriˈeɪtə/","t":5,"sec":"New words","g":"创作者；创造者","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_02","w":"distributor","p":"n.","ph":"/dɪˈstrɪbjətə/","t":5,"sec":"New words","g":"分销商；经销商","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_03","w":"construct","p":"vt.","ph":"/kənˈstrʌkt/","t":5,"sec":"New words","g":"组成，构成（句子、论点、体系等）；建造；建筑；构筑","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_04","w":"meme","p":"n.","ph":"/miːm/","t":5,"sec":"New words","g":"（网络）迷因（指迅速在互联网上传播的视频、笑话等）","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_07","w":"pose","p":"v.","ph":"/pəʊz/","t":5,"sec":"New words","g":"（为拍照、画像）摆姿势；造成，引起（困难或危险）","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_08","w":"observation","p":"n.","ph":"/ˌɒbzəˈveɪʃn/","t":5,"sec":"New words","g":"观察；监视","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_09","w":"built-in","p":"a.","ph":"","t":5,"sec":"New words","g":"嵌入的；内置的","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_10","w":"interpretation","p":"n.","ph":"/ɪnˌtɜːprɪˈteɪʃn/","t":5,"sec":"New words","g":"解释；说明；理解","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_11","w":"unintended","p":"a.","ph":"/ˌʌnɪnˈtendɪd/","t":5,"sec":"New words","g":"非故意的；非计划中的","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_12","w":"significant other","p":"n.","ph":"","t":5,"sec":"New words","g":"重要的另一位（指丈夫、妻子、女朋友或男朋友）","ocr":false,"partial":false},{"id":"social_media_literacy_five_key_concepts_nw_13","w":"profile","p":"n.","ph":"/ˈprəʊfaɪl/","t":5,"sec":"New words","g":"人物简介；传略；（某地方的）概况；（人头部的）侧面（像），侧影","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_01","w":"summarize","p":"v.","ph":"/ˈsʌməraɪz/","t":6,"sec":"New words","g":"总结；概括；概述","ocr":true,"partial":false},{"id":"the_beautiful_blue_danube_nw_02","w":"merely","p":"ad.","ph":"/ˈmɪəli/","t":6,"sec":"New words","g":"只是；仅仅是","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_03","w":"evoke","p":"vt.","ph":"/ɪˈvəʊk/","t":6,"sec":"New words","g":"引起；唤起（某人强烈的感情或回忆）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_04","w":"melody","p":"n.","ph":"/ˈmelədi/","t":6,"sec":"New words","g":"歌曲；旋律；音调","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_05","w":"waltz","p":"n.","ph":"/wɔːls/","t":6,"sec":"New words","g":"华尔兹舞曲；圆舞曲","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_06","w":"compose","p":"v.","ph":"/kəmˈpəʊz/","t":6,"sec":"New words","g":"作曲","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_07","w":"magnificent","p":"a.","ph":"/mæɡˈnɪfɪsnt/","t":6,"sec":"New words","g":"宏伟的；壮丽的；华丽的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_08","w":"masterpiece","p":"n.","ph":"/ˈmɑːstəpiːs/","t":6,"sec":"New words","g":"杰作；名作；佳作；代表作","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_09","w":"classical music","p":"n.","ph":"/ˈklæsɪkl/","t":6,"sec":"New words","g":"古典音乐","ocr":true,"partial":false},{"id":"the_beautiful_blue_danube_nw_10","w":"national anthem","p":"n.","ph":"/ˈænθəm/","t":6,"sec":"New words","g":"国歌","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_11","w":"recognizable","p":"a.","ph":"/ˈrekəɡnaɪzəbl/","t":6,"sec":"New words","g":"容易认出的；易于识别的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_12","w":"commission","p":"vt. / n.","ph":"/kəˈmɪʃn/","t":6,"sec":"New words","g":"正式委托（谱写、制作、创作或完成）；调查团；考察团；委员会","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_13","w":"choral","p":"a.","ph":"/ˈkɔːrəl/","t":6,"sec":"New words","g":"合唱的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_14","w":"composer","p":"n.","ph":"/kəmˈpəʊzə/","t":6,"sec":"New words","g":"作曲家","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_15","w":"Austrian","p":"a.","ph":"/ˈɒstriən/","t":6,"sec":"New words","g":"奥地利的；奥地利人的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_16","w":"crush","p":"vt.","ph":"/krʌʃ/","t":6,"sec":"New words","g":"破坏，毁坏（某人的信心或幸福）；压坏；压伤；挤压变形","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_17","w":"Viennese","p":"n. / a.","ph":"/ˌviəˈniːz/","t":6,"sec":"New words","g":"维也纳（市）人；维也纳（市）的；维也纳（市）人的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_18","w":"suburb","p":"n.","ph":"/'sʌbɜːb/","t":6,"sec":"New words","g":"郊区；近郊；城镇","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_19","w":"attachment","p":"n.","ph":"/ə'tætʃmənt/","t":6,"sec":"New words","g":"喜爱；爱慕；依恋","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_20","w":"mediocre","p":"a.","ph":"/ˌmiːdiˈəʊkə/","t":6,"sec":"New words","g":"不太好的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_21","w":"lyrics","p":"n.","ph":"/'lɪrɪks/","t":6,"sec":"New words","g":"歌词","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_22","w":"orchestral","p":"a.","ph":"/ɔːˈkestrəl/","t":6,"sec":"New words","g":"管弦乐队的；为管弦乐队创作的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_23","w":"sensation","p":"n.","ph":"/senˈseɪʃən/","t":6,"sec":"New words","g":"轰动；激动；引起轰动的人（事）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_24","w":"catchy","p":"a.","ph":"/'kætʃi/","t":6,"sec":"New words","g":"（曲调或话语）悦耳易记的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_25","w":"capture","p":"vt.","ph":"/'kæptʃə/","t":6,"sec":"New words","g":"代表（特点）；表现，体现（感情、气氛）；（尤指在战争中）俘虏，擒获，占领，夺取","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_26","w":"carefree","p":"a.","ph":"/'keəfriː/","t":6,"sec":"New words","g":"无忧无虑的；无牵挂的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_27","w":"invariably","p":"ad.","ph":"/ɪn'veəriəbli/","t":6,"sec":"New words","g":"始终不变地；总是","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_28","w":"chime","p":"n. / v.","ph":"/tʃaɪm/","t":6,"sec":"New words","g":"钟声；鸣响；（钟）鸣响；敲响","ocr":true,"partial":false},{"id":"the_beautiful_blue_danube_nw_29","w":"echo","p":"vi.","ph":"/'ekəʊ/","t":6,"sec":"New words","g":"（声音）回响，发出回声","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_30","w":"courtyard","p":"n.","ph":"/'kɔːtjɑːd/","t":6,"sec":"New words","g":"庭院；院子","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_31","w":"hub","p":"n.","ph":"/hʌb/","t":6,"sec":"New words","g":"（地域、系统、活动等的）中心，枢纽","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_32","w":"flock","p":"vi. / n.","ph":"/flɒk/","t":6,"sec":"New words","g":"成群结队地去；蜂拥而至；（羊或鸟）群","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_33","w":"empire","p":"n.","ph":"/'empaɪə/","t":6,"sec":"New words","g":"帝国","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_34","w":"well-informed","p":"a.","ph":"","t":6,"sec":"New words","g":"（对某一问题）非常熟悉的；（在许多问题上）知识渊博的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_35","w":"aristocratic","p":"a.","ph":"/ˌærɪstəˈkrætɪk/","t":6,"sec":"New words","g":"贵族的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_36","w":"atmospheric","p":"a.","ph":"/ˌætməs'ferɪk/","t":6,"sec":"New words","g":"有神秘感（美感）的；富有情调的；大气的；大气层的","ocr":true,"partial":false},{"id":"the_beautiful_blue_danube_nw_37","w":"folk music","p":"n.","ph":"","t":6,"sec":"New words","g":"民谣；民俗音乐","ocr":true,"partial":false},{"id":"the_beautiful_blue_danube_nw_38","w":"scenery","p":"n.","ph":"/'siːnəri/","t":6,"sec":"New words","g":"风景；景色","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_39","w":"venue","p":"n.","ph":"/'venjuː/","t":6,"sec":"New words","g":"举办地点；举行场所；会场","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_40","w":"delight","p":"vt. / n.","ph":"/dɪ'laɪt/","t":6,"sec":"New words","g":"使愉快；使高兴；高兴；快乐","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_41","w":"glorious","p":"a.","ph":"/'ɡlɔːriəs/","t":6,"sec":"New words","g":"辉煌的；光荣的；荣耀的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_nw_42","w":"tender","p":"a.","ph":"/'tendə/","t":6,"sec":"New words","g":"温柔的；温情的；关怀的","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_ph_01","w":"win sb. over","p":"phrase","ph":"","t":6,"sec":"Phrases","g":"（通过劝说或示好以）获得（某人的支持或友谊）；把（某人）争取过来","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_ph_02","w":"rooted in sth.","p":"phrase","ph":"","t":6,"sec":"Phrases","g":"根源在于；由……产生","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_ph_03","w":"fade away","p":"phrase","ph":"","t":6,"sec":"Phrases","g":"逐渐消失","ocr":true,"partial":false},{"id":"the_beautiful_blue_danube_ph_04","w":"take in sth.","p":"phrase","ph":"","t":6,"sec":"Phrases","g":"看（电影、戏剧等）","ocr":true,"partial":false},{"id":"the_beautiful_blue_danube_pn_01","w":"the Danube","p":"proper noun","ph":"/'dænjuːb/","t":6,"sec":"Proper nouns","g":"多瑙河（欧洲）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_02","w":"Vienna","p":"proper noun","ph":"/vi'eno/","t":6,"sec":"Proper nouns","g":"维也纳（奥地利首都）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_03","w":"The Blue Danube","p":"proper noun","ph":"","t":6,"sec":"Proper nouns","g":"（蓝色的多瑙河）（圆舞曲名）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_04","w":"Johann Strauss the Younger","p":"proper noun","ph":"","t":6,"sec":"Proper nouns","g":"小施特劳斯（1825—1899，奥地利作曲家）","ocr":true,"partial":false},{"id":"the_beautiful_blue_danube_pn_05","w":"Austria","p":"proper noun","ph":"/'ɒstriə/","t":6,"sec":"Proper nouns","g":"奥地利（欧洲中部国家）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_06","w":"Vienna New Year's Concert","p":"proper noun","ph":"","t":6,"sec":"Proper nouns","g":"维也纳新年音乐会","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_07","w":"Vienna Men's Choral Society","p":"proper noun","ph":"","t":6,"sec":"Proper nouns","g":"维也纳男子合唱团","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_08","w":"Beethoven","p":"proper noun","ph":"/'beɪtəʊvən/","t":6,"sec":"Proper nouns","g":"贝多芬（Ludwig van Beethoven，1770—1827，德国作曲家）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_09","w":"Mozart","p":"proper noun","ph":"/'məʊtsɑːt/","t":6,"sec":"Proper nouns","g":"莫扎特（Wolfgang Amadeus Mozart，1756—1791，奥地利作曲家）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_10","w":"Haydn","p":"proper noun","ph":"/'haɪdn/","t":6,"sec":"Proper nouns","g":"海顿（Franz Joseph Haydn，1732—1809，奥地利作曲家）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_11","w":"the Austro-Hungarian Empire","p":"proper noun","ph":"/ˌɒstrəʊhʌŋ'ɡeəriən/","t":6,"sec":"Proper nouns","g":"奥匈帝国（1867 年根据奥地利和匈牙利间的协议，在奥地利帝国基础上建立的二元帝国）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_12","w":"the Austrian Empire","p":"proper noun","ph":"","t":6,"sec":"Proper nouns","g":"奥地利帝国（1804—1867 年哈布斯堡家族统治的多民族帝国）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_13","w":"Schubert","p":"proper noun","ph":"/'ʃuːbərt/","t":6,"sec":"Proper nouns","g":"舒伯特（Franz Schubert，1797—1828，奥地利作曲家）","ocr":false,"partial":false},{"id":"the_beautiful_blue_danube_pn_14","w":"Brahms","p":"proper noun","ph":"/brɑːmz/","t":6,"sec":"Proper nouns","g":"勃拉姆斯（Johannes Brahms，1833—1897，德国作曲家）","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_01","w":"sail","p":"v.","ph":"/seɪl/","t":7,"sec":"New words","g":"航行","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_02","w":"weightless","p":"a.","ph":"/'weɪtləs/","t":7,"sec":"New words","g":"（尤指在太空或水中）失重的；没有重量的","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_03","w":"crew","p":"n.","ph":"/kruː/","t":7,"sec":"New words","g":"全体船员；（飞机上的）全体机组人员","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_04","w":"aboard","p":"prep.","ph":"/ə'bɔːd/","t":7,"sec":"New words","g":"在（船、飞机、火车）上；上（船、飞机、火车）","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_05","w":"buoyancy","p":"n.","ph":"/'bɔɪənsi/","t":7,"sec":"New words","g":"（液体的）浮力；（物体的）浮性","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_06","w":"film","p":"n.","ph":"","t":7,"sec":"New words","g":"薄膜；薄层","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_07","w":"magnifying glass","p":"n.","ph":"/'mæɡnɪfaɪɪŋ/","t":7,"sec":"New words","g":"放大镜","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_08","w":"fold","p":"vt.","ph":"/fəʊld/","t":7,"sec":"New words","g":"折叠","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_09","w":"magically","p":"ad.","ph":"/'mædʒɪkli/","t":7,"sec":"New words","g":"如魔法般地","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_10","w":"budding","p":"a.","ph":"/'bʌdɪŋ/","t":7,"sec":"New words","g":"开始发展的；成长中的","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_11","w":"rocket","p":"n.","ph":"/'rɒkɪt/","t":7,"sec":"New words","g":"火箭","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_12","w":"unknown","p":"n. / a.","ph":"/ˌʌn'nəʊn/","t":7,"sec":"New words","g":"未知的一切；不了解的一切；未经历的一切；不为人知的；未知的；不了解的","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_13","w":"light year","p":"n.","ph":"","t":7,"sec":"New words","g":"光年","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_14","w":"galaxy","p":"n.","ph":"/'ɡæləksi/","t":7,"sec":"New words","g":"星系","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_15","w":"fringe","p":"n.","ph":"/frɪndʒ/","t":7,"sec":"New words","g":"边缘；边界","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_16","w":"space probe","p":"n.","ph":"/prəʊb/","t":7,"sec":"New words","g":"（不载人）空间探测器","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_17","w":"rover","p":"n.","ph":"/'rəʊvə/","t":7,"sec":"New words","g":"（用于其他行星的粗糙地面、有时可从地球遥控的）车，探测器；流浪者；漫游者","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_18","w":"sample","p":"n.","ph":"/'sɑːmpəl/","t":7,"sec":"New words","g":"样本；样品；货样","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_19","w":"manned","p":"a.","ph":"/mænd/","t":7,"sec":"New words","g":"（机器、车辆、地方或活动）有人控制的，需人操纵的","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_20","w":"spacecraft","p":"n.","ph":"/'speɪskrɑːft/","t":7,"sec":"New words","g":"航天器；宇宙飞船","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_21","w":"gravity","p":"n.","ph":"/'ɡrævəti/","t":7,"sec":"New words","g":"重力","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_22","w":"scope","p":"n.","ph":"/skəʊp/","t":7,"sec":"New words","g":"（学科、活动、书籍等的）范围","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_23","w":"astronaut","p":"n.","ph":"/'æstrənɔːt/","t":7,"sec":"New words","g":"宇航员；太空人","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_24","w":"taikonaut","p":"n.","ph":"/'taɪkənɔːt/","t":7,"sec":"New words","g":"（中国的）航天员，宇航员","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_25","w":"far-reaching","p":"a.","ph":"","t":7,"sec":"New words","g":"影响深远的","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_26","w":"satellite","p":"n.","ph":"/'sætəlaɪt/","t":7,"sec":"New words","g":"人造卫星","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_27","w":"orbit","p":"n.","ph":"/'ɔːbɪt/","t":7,"sec":"New words","g":"轨道","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_28","w":"warning","p":"n.","ph":"/'wɔːnɪŋ/","t":7,"sec":"New words","g":"警告；警示告诫","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_29","w":"cosmic","p":"a.","ph":"/'kɒzmɪk/","t":7,"sec":"New words","g":"宇宙的","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_30","w":"constellation","p":"n.","ph":"/ˌkɒnstə'leɪʃən/","t":7,"sec":"New words","g":"星座","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_31","w":"device","p":"n.","ph":"/dɪ'vaɪs/","t":7,"sec":"New words","g":"设备；仪器；装置","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_32","w":"spacesuit","p":"n.","ph":"/'speɪssuːt/","t":7,"sec":"New words","g":"航天服；宇航服","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_33","w":"firefighter","p":"n.","ph":"/'faɪəˌfaɪtə/","t":7,"sec":"New words","g":"消防队员","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_34","w":"detect","p":"vt.","ph":"/dɪ'tekt/","t":7,"sec":"New words","g":"发现，察觉（尤指不易觉察到的事物）","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_35","w":"infinite","p":"a.","ph":"/'ɪnfɪnət/","t":7,"sec":"New words","g":"巨大的；极大的；无限的","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_36","w":"cause","p":"n.","ph":"","t":7,"sec":"New words","g":"事业；理想；目标","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_nw_37","w":"collaboration","p":"n.","ph":"/kəˌlæbə'reɪʃən/","t":7,"sec":"New words","g":"合作；协作","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_ph_01","w":"since time immemorial","p":"phrase","ph":"","t":7,"sec":"Phrases","g":"由来已久","ocr":true,"partial":false},{"id":"sailing_the_ocean_of_stars_ph_02","w":"make one's mark","p":"phrase","ph":"","t":7,"sec":"Phrases","g":"赢得公认；彰显名声","ocr":true,"partial":false},{"id":"sailing_the_ocean_of_stars_pn_01","w":"the Milky Way","p":"proper noun","ph":"/'mɪlki/","t":7,"sec":"Proper nouns","g":"银河；银河系","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_pn_02","w":"NASA","p":"proper noun","ph":"","t":7,"sec":"Proper nouns","g":"美国国家航空航天局（National Aeronautics and Space Administration）","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_pn_03","w":"Voyager","p":"proper noun","ph":"/'vɔɪɪdʒə/","t":7,"sec":"Proper nouns","g":"“旅行者”号（美国发射的不载人行星探测器）","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_pn_04","w":"BeiDou Navigation Satellite System","p":"proper noun","ph":"","t":7,"sec":"Proper nouns","g":"北斗卫星导航系统","ocr":false,"partial":false},{"id":"sailing_the_ocean_of_stars_pn_05","w":"the Big Dipper","p":"proper noun","ph":"/'dɪpə/","t":7,"sec":"Proper nouns","g":"北斗星","ocr":false,"partial":false},{"id":"apollo_13_nw_01","w":"take-off","p":"n.","ph":"","t":8,"sec":"New words","g":"起飞","ocr":false,"partial":false},{"id":"apollo_13_nw_02","w":"personnel","p":"n.","ph":"/ˌpɜːsə'nel/","t":8,"sec":"New words","g":"（公司、组织或军队中的）人员，员工，职员","ocr":false,"partial":false},{"id":"apollo_13_nw_03","w":"backup","p":"n.","ph":"/'bækʌp/","t":8,"sec":"New words","g":"后备人员；支援人员；备用设备","ocr":false,"partial":false},{"id":"apollo_13_nw_04","w":"German measles","p":"n.","ph":"/'miːzəlz/","t":8,"sec":"New words","g":"风疹","ocr":false,"partial":false},{"id":"apollo_13_nw_05","w":"module","p":"n.","ph":"/'mɒdjuːl/","t":8,"sec":"New words","g":"（航天器上独立的）舱；单元；英国大学课程的一单元","ocr":true,"partial":false},{"id":"apollo_13_nw_06","w":"virus","p":"n.","ph":"/'vaɪrəs/","t":8,"sec":"New words","g":"病毒","ocr":false,"partial":false},{"id":"apollo_13_nw_07","w":"immunity","p":"n.","ph":"/ɪ'mjuːnəti/","t":8,"sec":"New words","g":"免疫力","ocr":false,"partial":false},{"id":"apollo_13_nw_08","w":"obstacle","p":"n.","ph":"/'ɒbstəkl/","t":8,"sec":"New words","g":"障碍；阻碍；妨碍","ocr":false,"partial":false},{"id":"apollo_13_nw_09","w":"blast","p":"n.","ph":"/blɑːst/","t":8,"sec":"New words","g":"爆炸；（爆炸引起的）气浪，冲击波","ocr":false,"partial":false},{"id":"apollo_13_nw_10","w":"oxygen","p":"n.","ph":"/'ɒksɪdʒən/","t":8,"sec":"New words","g":"氧；氧气","ocr":false,"partial":false},{"id":"apollo_13_nw_11","w":"tank","p":"n.","ph":"/tæŋk/","t":8,"sec":"New words","g":"（储存液体或气体的）箱，罐","ocr":false,"partial":false},{"id":"apollo_13_nw_12","w":"uncertainty","p":"n.","ph":"/ʌn'sɜːtnti/","t":8,"sec":"New words","g":"犹豫；迟疑；无把握","ocr":false,"partial":false},{"id":"apollo_13_nw_13","w":"lifeboat","p":"n.","ph":"/'laɪfbəʊt/","t":8,"sec":"New words","g":"（船上备用的）救生艇；（派往海上救助的）救生艇，救生船","ocr":false,"partial":false},{"id":"apollo_13_nw_14","w":"equip","p":"vt.","ph":"/ɪ'kwɪp/","t":8,"sec":"New words","g":"装备；配备","ocr":false,"partial":false},{"id":"apollo_13_nw_15","w":"ditch","p":"vt.","ph":"/dɪtʃ/","t":8,"sec":"New words","g":"扔掉；抛弃；丢弃","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_01","w":"polish","p":"vt.","ph":"/'pɒlɪʃ/","t":9,"sec":"New words","g":"擦亮；擦光","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_02","w":"devour","p":"vt.","ph":"/dɪ'vaʊə/","t":9,"sec":"New words","g":"狼吞虎咽地吃","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_03","w":"brick","p":"n.","ph":"/brɪk/","t":9,"sec":"New words","g":"砖（块）","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_04","w":"orphanage","p":"n.","ph":"/'ɔːfənɪdʒ/","t":9,"sec":"New words","g":"孤儿院","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_05","w":"portray","p":"vt.","ph":"/pɔː'treɪ/","t":9,"sec":"New words","g":"描写；描绘","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_06","w":"naturally","p":"ad.","ph":"/'nætʃərəli/","t":9,"sec":"New words","g":"当然；自然地","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_07","w":"carriage","p":"n.","ph":"/'kærɪdʒ/","t":9,"sec":"New words","g":"（旧时的）马车","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_08","w":"steam engine","p":"n.","ph":"","t":9,"sec":"New words","g":"蒸汽机","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_09","w":"alleviation","p":"n.","ph":"/əˌliːvi'eɪʃən/","t":9,"sec":"New words","g":"缓解","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_10","w":"acute","p":"a.","ph":"/ə'kjuːt/","t":9,"sec":"New words","g":"严重的","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_11","w":"multidimensional","p":"a.","ph":"/ˌmʌltidaɪ'menʃənəl/","t":9,"sec":"New words","g":"多维的","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_12","w":"tackle","p":"vt.","ph":"/'tækəl/","t":9,"sec":"New words","g":"处理，对付（难题）","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_13","w":"indicator","p":"n.","ph":"/'ɪndɪkeɪtə/","t":9,"sec":"New words","g":"指示物；指示者","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_14","w":"weight","p":"vt. / n.","ph":"","t":9,"sec":"New words","g":"权衡……的价值；加权重于；权重；重要性","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_15","w":"mortality","p":"n.","ph":"/mɔː'tæləti/","t":9,"sec":"New words","g":"死亡数；死亡率","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_16","w":"assessment","p":"n.","ph":"/ə'sesmənt/","t":9,"sec":"New words","g":"评价；评估","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_17","w":"necessity","p":"n.","ph":"/nə'sesəti/","t":9,"sec":"New words","g":"必需品","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_18","w":"deprivation","p":"n.","ph":"/ˌdeprə'veɪʃən/","t":9,"sec":"New words","g":"缺少；匮乏；贫困","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_19","w":"refugee","p":"n.","ph":"/ˌrefju'dʒiː/","t":9,"sec":"New words","g":"难民；避难者","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_20","w":"flee","p":"v.","ph":"/fliː/","t":9,"sec":"New words","g":"逃离；逃避","ocr":true,"partial":false},{"id":"meeting_poverty_head_on_nw_21","w":"ditch","p":"n.","ph":"/dɪtʃ/","t":9,"sec":"New words","g":"沟；渠","ocr":true,"partial":false},{"id":"meeting_poverty_head_on_nw_22","w":"outlet","p":"n.","ph":"/'aʊtlet/","t":9,"sec":"New words","g":"（墙上的）电源插座；（强烈情感的）发泄途径（方法）","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_23","w":"borehole","p":"n.","ph":"/'bɔːhəʊl/","t":9,"sec":"New words","g":"钻孔；井眼","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_24","w":"firewood","p":"n.","ph":"/'faɪəwʊd/","t":9,"sec":"New words","g":"柴火；木柴","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_25","w":"insecure","p":"a.","ph":"/ˌɪnsɪ'kjʊə/","t":9,"sec":"New words","g":"无保障的；不可靠的；不稳定的；无把握的；不自信的","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_26","w":"belongings","p":"n.","ph":"/bɪ'lɒŋɪŋz/","t":9,"sec":"New words","g":"所有物；财产；财物","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_27","w":"enroll","p":"v.","ph":"/ɪn'rəʊl/","t":9,"sec":"New words","g":"（使）加入；注册；登记","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_28","w":"affordable","p":"a.","ph":"/ə'fɔːdəbəl/","t":9,"sec":"New words","g":"负担得起的；价格合理的","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_29","w":"intervention","p":"n.","ph":"/ˌɪntə'venʃən/","t":9,"sec":"New words","g":"干涉；干预；介入","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_30","w":"dramatically","p":"ad.","ph":"/drə'mætɪkli/","t":9,"sec":"New words","g":"突兀地；急剧地；戏剧性地","ocr":true,"partial":false},{"id":"meeting_poverty_head_on_nw_31","w":"compulsory","p":"a.","ph":"/kəm'pʌlsəri/","t":9,"sec":"New words","g":"义务的；规定的；强制的","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_32","w":"inhospitable","p":"a.","ph":"/ˌɪnhɒ'spɪtəbəl/","t":9,"sec":"New words","g":"不适宜居住的；荒凉的","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_33","w":"resettle","p":"v.","ph":"/ˌriː'setl/","t":9,"sec":"New words","g":"（协助……）迁居其他国家（地区）","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_nw_34","w":"complicate","p":"vt.","ph":"/'kɒmplɪkeɪt/","t":9,"sec":"New words","g":"使更复杂","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_ph_01","w":"get around","p":"phrase","ph":"","t":9,"sec":"Phrases","g":"四处走动（旅行）","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_ph_02","w":"deprive sb. of sth.","p":"phrase","ph":"","t":9,"sec":"Phrases","g":"剥夺","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_pn_01","w":"Oliver Twist","p":"proper noun","ph":"/ˌɒlɪvə 'twɪst/","t":9,"sec":"Proper nouns","g":"《雾都孤儿》（英国小说）","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_pn_02","w":"Charles Dickens","p":"proper noun","ph":"/ˌtʃɑːlz 'dɪkɪnz/","t":9,"sec":"Proper nouns","g":"查尔斯·狄更斯（1812—1870，英国作家）","ocr":false,"partial":false},{"id":"meeting_poverty_head_on_pn_03","w":"2030 Agenda for Sustainable Development","p":"proper noun","ph":"","t":9,"sec":"Proper nouns","g":"（联合国）2030 年可持续发展议程","ocr":false,"partial":false}],"pending":[{"w":"[?]","p":"n.","t":5,"tableTitle":"Social media literacy: The five key concepts","section":"New words","raw":"[C] (infml.) a photograph you take of yourself [?] so that you can put it on a social networking site 自拍照","suggested":"selfie","note":"释义为“自拍照”且例句含 selfies；词头拼写未拍到，待核（不当作确定词条）"},{"w":"[?]","p":"a.","t":5,"tableTitle":"Social media literacy: The five key concepts","section":"New words","raw":"not expressed in words 未[?]的；[?]的","suggested":"unspoken","note":"释义为 not expressed in words 未[?]的；[?]的，疑似 unspoken；词头未拍到，待核（不当作确定词条）"}]};
+
+const WORDS = DATA.words;
+const TABLES = DATA.tables;
+const PENDING = DATA.pending;
+const WORD_BY_ID = new Map(WORDS.map(w => [w.id, w]));
+const LS_WRONG = 'wordquiz.v1.wrong';
+const LS_STATS = 'wordquiz.v1.stats';
+const LS_ROUND = 'english-review.v1.words-round';
+const hasDoc = typeof document !== 'undefined';
+
+/* ---------- 纯逻辑（Node 自测直接调用） ---------- */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function normKey(s) {
+  return String(s).replace(/[\s\u3000]/g, '').replace(/[，,。.；;、：:（）()“”"'《》【】…—\-·\/]/g, '');
+}
+function stripParen(s) {
+  return String(s).replace(/（[^（）]*）/g, '').replace(/\([^()]*\)/g, '');
+}
+function glossCores(g) {
+  const noParen = stripParen(g);
+  const src = /[\u4e00-\u9fff]/.test(noParen) ? noParen : String(g);
+  let arr = src.split(/[；;，,、\/]/).map(x => normKey(x)).filter(x => x.length >= 2);
+  arr = arr.map(x => (x.length > 2 && x.endsWith('的')) ? x.slice(0, -1) : x).filter(x => x.length >= 2);
+  return Array.from(new Set(arr));
+}
+function isConflict(a, b) {
+  if (!a || !b) return true;
+  if (String(a.w).toLowerCase().trim() === String(b.w).toLowerCase().trim()) return true;
+  const ka = normKey(a.g), kb = normKey(b.g);
+  if (!ka || !kb) return true;
+  if (ka === kb) return true;
+  const ca = glossCores(a.g), cb = glossCores(b.g);
+  for (const x of ca) for (const y of cb) {
+    if (x === y || x.includes(y) || y.includes(x)) return true;
+  }
+  if (ka.includes(kb) || kb.includes(ka)) return true;
+  return false;
+}
+function posCat(p) {
+  p = String(p || '').toLowerCase().trim();
+  if (p === 'phrase') return 'phrase';
+  if (p === 'proper noun') return 'proper';
+  if (p === 'number') return 'number';
+  if (p === 'prep.' || p === 'prep') return 'prep';
+  if (p.startsWith('ad')) return 'ad';
+  if (p.startsWith('a')) return 'a';
+  if (p.startsWith('v')) return 'v';
+  if (p.startsWith('n')) return 'n';
+  return 'other';
+}
+function shuffle(arr, rand) {
+  const rnd = rand || Math.random;
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function buildOptions(word, pool, rand) {
+  const cands = pool.filter(x => x.id !== word.id && !isConflict(word, x));
+  const picked = [];
+  const tiers = [
+    shuffle(cands.filter(x => x.p === word.p), rand),
+    shuffle(cands.filter(x => x.p !== word.p && posCat(x.p) === posCat(word.p)), rand),
+    shuffle(cands.filter(x => posCat(x.p) !== posCat(word.p)), rand)
+  ];
+  for (const tier of tiers) {
+    for (const c of tier) {
+      if (picked.length >= 3) break;
+      if (picked.some(p => isConflict(p, c))) continue;
+      picked.push(c);
+    }
+    if (picked.length >= 3) break;
+  }
+  if (picked.length < 3) {
+    for (const c of shuffle(cands, rand)) {
+      if (picked.length >= 3) break;
+      if (picked.includes(c)) continue;
+      picked.push(c);
+    }
+  }
+  const opts = shuffle(
+    [{ text: word.g, correct: true }].concat(picked.map(c => ({ text: c.g, correct: false }))),
+    rand
+  );
+  const correctIndex = opts.findIndex(o => o.correct);
+  return { options: opts.map(o => o.text), correctIndex };
+}
+function accuracyStr(answered, correct) {
+  return answered > 0 ? Math.round(correct / answered * 100) + '%' : '—';
+}
+
+/* ---------- 运行状态与存储（仅浏览器使用） ---------- */
+let wrongBook = {};
+let stats = { answered: 0, correct: 0 };
+const state = {
+  screen: 'home',
+  mode: 'all',
+  groupId: null,
+  roundName: '',
+  queue: [],
+  index: 0,
+  answered: false,
+  selected: -1,
+  options: [],
+  correctIndex: -1,
+  lastNote: '',
+  session: { answered: 0, correct: 0 }
+};
+
+function loadJSON(key, fallback) {
+  try {
+    if (typeof localStorage === 'undefined') return fallback;
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+function saveJSON(key, val) {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (e) { /* 隐私模式等场景下忽略，界面仍可正常刷题 */ }
+}
+function sanitizeWrong(obj) {
+  const out = {};
+  if (!obj || typeof obj !== 'object') return out;
+  Object.keys(obj).forEach(id => {
+    const rec = obj[id];
+    if (!WORD_BY_ID.has(id) || !rec || typeof rec !== 'object') return;
+    const n = Math.floor(Number(rec.n));
+    if (!isFinite(n) || n < 1) return;
+    out[id] = { n: n, ts: Number(rec.ts) || 0 };
+  });
+  return out;
+}
+function sanitizeStats(obj) {
+  const a = obj && typeof obj === 'object' ? Math.floor(Number(obj.answered)) : 0;
+  const c = obj && typeof obj === 'object' ? Math.floor(Number(obj.correct)) : 0;
+  const answered = isFinite(a) && a > 0 ? a : 0;
+  let correct = isFinite(c) && c > 0 ? c : 0;
+  if (correct > answered) correct = answered;
+  return { answered: answered, correct: correct };
+}
+function wrongEntries() {
+  return Object.keys(wrongBook).map(id => ({ w: WORD_BY_ID.get(id), info: wrongBook[id] }))
+    .filter(e => e.w && e.info && e.info.n > 0)
+    .sort((a, b) => (b.info.ts || 0) - (a.info.ts || 0));
+}
+function wrongCount() { return wrongEntries().length; }
+function poolFor(mode, groupId) {
+  if (mode === 'all') return WORDS.slice();
+  if (mode === 'group') return WORDS.filter(w => w.t === groupId);
+  if (mode === 'wrong') return wrongEntries().map(e => e.w);
+  return [];
+}
+
+function startRound(mode, groupId) {
+  const pool = poolFor(mode, groupId);
+  if (!pool.length) {
+    state.screen = 'home';
+    state.queue = [];
+    render();
+    flash(mode === 'wrong' ? '错题本为空，暂无错题可练。' : '该范围没有可练习的词条。');
+    return;
+  }
+  state.mode = mode;
+  state.groupId = (mode === 'group') ? groupId : null;
+  state.roundName = mode === 'group' ? TABLES[groupId].title : (mode === 'wrong' ? '只练错题' : '全部词表');
+  state.queue = shuffle(pool);
+  state.index = 0;
+  state.session = { answered: 0, correct: 0 };
+  state.screen = 'quiz';
+  loadQuestion();
+  render();
+  scrollTop();
+}
+function loadQuestion() {
+  const word = state.queue[state.index];
+  const built = buildOptions(word, WORDS, Math.random);
+  state.options = built.options;
+  state.correctIndex = built.correctIndex;
+  state.answered = false;
+  state.selected = -1;
+  state.lastNote = '';
+}
+function answer(choice) {
+  if (state.screen !== 'quiz' || state.answered) return;
+  if (!Number.isInteger(choice) || choice < 0 || choice >= state.options.length) return;
+  const word = state.queue[state.index];
+  const right = choice === state.correctIndex;
+  state.answered = true;
+  state.selected = choice;
+  state.session.answered++;
+  stats.answered++;
+  if (right) {
+    state.session.correct++;
+    stats.correct++;
+  }
+  saveJSON(LS_STATS, stats);
+  if (!right) {
+    const prev = wrongBook[word.id] ? wrongBook[word.id].n : 0;
+    wrongBook[word.id] = { n: prev + 1, ts: Date.now() };
+    saveJSON(LS_WRONG, wrongBook);
+    state.lastNote = prev > 0 ? '已加入错题本（该词累计答错 ' + (prev + 1) + ' 次）' : '已加入错题本';
+  } else if (state.mode === 'wrong') {
+    if (wrongBook[word.id]) {
+      delete wrongBook[word.id];
+      saveJSON(LS_WRONG, wrongBook);
+      state.lastNote = '答对了，已从错题本移出';
+    } else {
+      state.lastNote = '答对了';
+    }
+  } else {
+    state.lastNote = '答对了';
+  }
+  render();
+  const nb = document.querySelector('.next-btn');
+  if (nb) { try { nb.focus({ preventScroll: true }); } catch (e) { nb.focus(); } }
+}
+function next() {
+  if (state.screen !== 'quiz' || !state.answered) return;
+  if (state.index + 1 < state.queue.length) {
+    state.index++;
+    loadQuestion();
+    render();
+    scrollTop();
+  } else {
+    state.screen = 'result';
+    render();
+    scrollTop();
+  }
+}
+function goHome() {
+  state.screen = 'home';
+  state.queue = [];
+  state.index = 0;
+  render();
+  scrollTop();
+}
+function restartRound() {
+  startRound(state.mode, state.groupId);
+}
+
+/* ---------- 渲染 ---------- */
+function groupBtn(t) {
+  const meta = (t.quiz === t.entries)
+    ? (t.quiz + ' 题')
+    : (t.quiz + ' 题 · ' + t.entries + ' 词条（' + (t.entries - t.quiz) + ' 条待核）');
+  return '<button class="group-btn" data-action="start-group" data-group="' + t.i + '" aria-label="' + esc(t.title) + '，' + t.quiz + ' 题">'
+    + '<span class="g-title">' + esc(t.title) + '</span>'
+    + '<span class="g-meta"><span>' + meta + '</span><span class="arrow" aria-hidden="true">→</span></span>'
+    + '</button>';
+}
+function renderHome() {
+  const wc = wrongCount();
+  const entries = wrongEntries();
+  const textTables = TABLES.filter(t => !t.noText);
+  const noTextTables = TABLES.filter(t => t.noText);
+  const sumQuiz = arr => arr.reduce((s, t) => s + t.quiz, 0);
+  const sumEntries = arr => arr.reduce((s, t) => s + t.entries, 0);
+  const pendingInNoText = PENDING.filter(p => TABLES[p.t] && TABLES[p.t].noText).length;
+  const pendingInText = PENDING.length - pendingInNoText;
+  const wrongHtml = wc ? '<details class="card wrongbook">'
+    + '<summary><span>错题本 · ' + wc + ' 词</span><span class="sum-hint">点开查看 / 移除</span></summary>'
+    + '<ul class="wrong-list">'
+    + entries.map(({ w, info }) => '<li>'
+      + '<div class="wl-text"><b>' + esc(w.w) + '</b><span class="wl-pos">' + esc(w.p) + '</span><span class="wl-g">' + esc(w.g) + '</span></div>'
+      + '<div class="wl-right"><span class="wl-n">错 ' + info.n + ' 次</span>'
+      + '<button class="mini" data-action="remove-wrong" data-id="' + esc(w.id) + '" aria-label="从错题本移除 ' + esc(w.w) + '">移除</button></div>'
+      + '</li>').join('')
+    + '</ul>'
+    + '<div class="wb-actions"><button class="danger-btn" data-action="clear-wrong">清空错题本</button></div>'
+    + '</details>' : '';
+  const pendingHtml = '<section class="card pending-card">'
+    + '<details><summary><span>待核词条 · ' + PENDING.length + ' 条（不出题）</span><span class="sum-hint">OCR 不清，原样保留</span></summary>'
+    + '<div class="pending-body">'
+    + '<p class="small">以下词条因词头或中文释义 OCR 不清，未计入 ' + WORDS.length + ' 道题目；不使用推测释义，原样列出供人工核对。</p>'
+    + PENDING.map(p => '<div class="pending-item">'
+      + '<div><b>原词头：</b><code>' + esc(p.w) + '</code> <span class="wl-pos">' + esc(p.p) + '</span> <span class="wl-pos">' + esc(p.tableTitle) + '</span></div>'
+      + (p.suggested ? '<div><b>数据备注疑似：</b>' + esc(p.suggested) + '（未确认拼写，仅备注，不作题目）</div>' : '')
+      + '<div><b>数据原释义：</b>' + esc(p.raw) + '</div>'
+      + (p.note ? '<div class="small">' + esc(p.note) + '</div>' : '')
+      + '</div>').join('')
+    + '</div></details></section>';
+  return '<header class="top">'
+    + '<h2 class="brand">刷单词</h2>'
+    + '<p class="tagline">看英文，选中文 · 认识就行</p>'
+    + '</header>'
+    + '<section class="stats" aria-label="累计统计">'
+    + '<div class="stat"><b>' + stats.answered + '</b><span>累计已练</span></div>'
+    + '<div class="stat"><b>' + accuracyStr(stats.answered, stats.correct) + '</b><span>累计正确率</span></div>'
+    + '<div class="stat"><b>' + wc + '</b><span>错题本</span></div>'
+    + '</section>'
+    + '<section class="range-list" aria-label="练习范围">'
+    + '<button class="range primary" data-action="start-all">'
+    + '<span class="range-main"><span class="r-title">全部词表</span><span class="r-sub">' + WORDS.length + ' 题 · 收录 ' + DATA.meta.totalEntries + ' 条词条（' + DATA.meta.pendingCount + ' 条 OCR 待核不出题）</span></span>'
+    + '<span class="arrow" aria-hidden="true">→</span></button>'
+    + '<button class="range" data-action="start-wrong"' + (wc ? '' : ' disabled') + '>'
+    + '<span class="range-main"><span class="r-title">只练错题</span><span class="r-sub">' + (wc ? '错题本 ' + wc + ' 词 · 重练错题' : '错题本为空 · 答错会自动收录') + '</span></span>'
+    + '<span class="arrow" aria-hidden="true">→</span></button>'
+    + '</section>'
+    + wrongHtml
+    + '<section class="groups">'
+    + '<h2 class="sec-title">按词表分组</h2>'
+    + '<h3 class="grp-head"><span>有课文词表 · ' + textTables.length + ' 篇</span><span class="grp-sum">' + sumQuiz(textTables) + ' 题 / ' + sumEntries(textTables) + ' 词条' + (pendingInText ? '（' + pendingInText + ' 条待核）' : '') + '</span></h3>'
+    + '<div class="grid">' + textTables.map(groupBtn).join('') + '</div>'
+    + '<h3 class="grp-head"><span>无课文单元词表 · ' + noTextTables.length + ' 份</span><span class="grp-sum">' + sumQuiz(noTextTables) + ' 题 / ' + sumEntries(noTextTables) + ' 词条' + (pendingInNoText ? '（' + pendingInNoText + ' 条待核）' : '') + '</span></h3>'
+    + '<div class="grid">' + noTextTables.map(groupBtn).join('') + '</div>'
+    + '</section>'
+    + pendingHtml
+    + '<footer class="home-foot">'
+    + '<button class="text-btn" data-action="reset">重置进度</button>'
+    + '<p class="small">键盘：<b>1–4</b> 选答案，<b>Enter</b> 下一题。进度与错题本只保存在本机浏览器。</p>'
+    + '</footer>';
+}
+function renderQuiz() {
+  const word = state.queue[state.index];
+  const total = state.queue.length;
+  const s = state.session;
+  const acc = accuracyStr(s.answered, s.correct);
+  const done = state.index + (state.answered ? 1 : 0);
+  const progress = total ? Math.round(done / total * 100) : 0;
+  const isLast = state.index + 1 >= total;
+  const lenClass = word.w.length > 24 ? 'len-l' : (word.w.length > 12 ? 'len-m' : '');
+  const answered = state.answered;
+  const optHtml = state.options.map((text, i) => {
+    let cls = 'opt', mark = '';
+    if (answered) {
+      if (i === state.correctIndex) { cls += ' correct'; mark = '<span class="mark" aria-hidden="true">✓</span>'; }
+      else if (i === state.selected) { cls += ' wrong'; mark = '<span class="mark" aria-hidden="true">✗</span>'; }
+      else { cls += ' dim'; mark = '<span class="mark" aria-hidden="true"></span>'; }
+    } else {
+      mark = '<span class="mark" aria-hidden="true"></span>';
+    }
+    return '<button class="' + cls + '" data-action="answer" data-choice="' + i + '"' + (answered ? ' disabled' : '') + ' aria-pressed="' + (i === state.selected) + '">'
+      + '<span class="key" aria-hidden="true">' + (i + 1) + '</span>'
+      + '<span class="opt-text">' + esc(text) + '</span>'
+      + mark + '</button>';
+  }).join('');
+  let feedback = '';
+  if (answered) {
+    const right = state.selected === state.correctIndex;
+    const correctText = state.options[state.correctIndex];
+    feedback = right
+      ? '<div class="feedback ok" role="status" aria-live="polite"><b>✓ 答对了</b><span>' + esc(state.lastNote) + '</span></div>'
+      : '<div class="feedback bad" role="status" aria-live="polite"><b>✗ 答错了</b><span>正确答案：' + esc(correctText) + '</span><span>' + esc(state.lastNote) + '</span></div>';
+  }
+  let ocrNote = '';
+  if (word.partial) ocrNote = '<p class="ocr-note">注：原词表此条释义有 OCR 不清标记，已只取数据中可辨的中文部分，未补写缺失字。</p>';
+  else if (word.ocr) ocrNote = '<p class="ocr-note">注：原词表此条标有 OCR 待核；中文释义完整可辨，照数据使用。</p>';
+  const secLabel = word.sec === 'Phrases' ? '短语' : (word.sec === 'Proper nouns' ? '专有名词' : '');
+  return '<header class="quiz-top">'
+    + '<button class="ghost" data-action="home">← 首页</button>'
+    + '<div class="quiz-mode" title="' + esc(state.roundName) + '">' + esc(state.roundName) + '</div>'
+    + '<button class="ghost" data-action="reset" title="清零累计统计并重新开始本轮（错题本保留）">重置进度</button>'
+    + '</header>'
+    + '<div class="progress-wrap">'
+    + '<div class="progress-row"><span>第 <b>' + (state.index + 1) + '</b> / ' + total + ' 题</span>'
+    + '<span>答对 <b>' + s.correct + '</b> · 答错 <b>' + (s.answered - s.correct) + '</b> · 正确率 <b>' + acc + '</b></span></div>'
+    + '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '" aria-label="本轮进度"><i style="width:' + progress + '%"></i></div>'
+    + '</div>'
+    + '<main class="card question-card">'
+    + '<div class="q-meta">'
+    + (word.p ? '<span class="chip">' + esc(word.p) + '</span>' : '')
+    + (secLabel ? '<span class="chip soft">' + secLabel + '</span>' : '')
+    + (word.ocr ? '<span class="chip warn" title="原词表标注 uncertain / 含 [?] 标记">' + (word.partial ? '释义部分待核' : 'OCR待核') + '</span>' : '')
+    + '</div>'
+    + '<h1 class="word ' + lenClass + '">' + esc(word.w) + '</h1>'
+    + (word.ph ? '<div class="pron">' + esc(word.ph) + '</div>' : '')
+    + ocrNote
+    + '<p class="prompt">选出正确的中文意思</p>'
+    + '<div class="options" role="group" aria-label="选项">' + optHtml + '</div>'
+    + feedback
+    + (answered
+      ? '<button class="next-btn" data-action="next">' + (isLast ? '查看本轮结果' : '下一题') + ' <span class="enter-hint">Enter</span></button>'
+      : '<p class="hint">按 <b>1–4</b> 选择 · 答完按 <b>Enter</b> 下一题</p>')
+    + '</main>';
+}
+function renderResult() {
+  const s = state.session;
+  const total = state.queue.length;
+  const wc = wrongCount();
+  const rate = accuracyStr(s.answered, s.correct);
+  const isWrongMode = state.mode === 'wrong';
+  const canRestart = poolFor(state.mode, state.groupId).length > 0;
+  const allRight = total > 0 && s.correct === total;
+  let note = '';
+  if (isWrongMode) note = wc > 0 ? '错题本还有 ' + wc + ' 词，可以继续重练。' : '错题本已全部答对并清空。';
+  return '<header class="quiz-top">'
+    + '<button class="ghost" data-action="home">← 首页</button>'
+    + '<div class="quiz-mode">本轮结果</div>'
+    + '<span></span>'
+    + '</header>'
+    + '<main class="card result-card">'
+    + '<div class="result-score" aria-hidden="true">' + rate + '</div>'
+    + '<h1 class="result-title">' + (allRight ? '全部答对' : '本轮完成') + '</h1>'
+    + '<p class="result-range">' + esc(state.roundName) + '</p>'
+    + '<div class="result-grid">'
+    + '<div class="stat"><b>' + total + '</b><span>本轮题量</span></div>'
+    + '<div class="stat"><b>' + s.correct + '</b><span>答对</span></div>'
+    + '<div class="stat"><b>' + rate + '</b><span>正确率</span></div>'
+    + '</div>'
+    + '<p class="result-note">答错 ' + (total - s.correct) + ' 题 · 错题本现有 ' + wc + ' 词' + (note ? ' · ' + note : '') + '</p>'
+    + '<div class="result-actions">'
+    + '<button class="big primary" data-action="restart"' + (canRestart ? '' : ' disabled') + '>' + (isWrongMode ? '继续重练错题' : '再来一轮') + '</button>'
+    + (!isWrongMode && wc > 0 ? '<button class="big" data-action="start-wrong">只练错题（' + wc + '）</button>' : '')
+    + '<button class="big" data-action="home">返回首页</button>'
+    + '</div>'
+    + (isWrongMode && !canRestart ? '<p class="small">错题本已清空，没有可继续重练的错题。</p>' : '')
+    + '</main>';
+}
+function render() {
+  if (!hasDoc) return;
+  const app = document.getElementById('app');
+  if (!app) return;
+  if (state.screen === 'home') {
+    saveJSON(LS_ROUND, null);
+  } else {
+    saveJSON(LS_ROUND, { ...state, queue: state.queue.map(word => word.id) });
+  }
+  if (state.screen === 'home') app.innerHTML = renderHome();
+  else if (state.screen === 'quiz') app.innerHTML = renderQuiz();
+  else app.innerHTML = renderResult();
+}
+function scrollTop() {
+  if (!hasDoc) return;
+  try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+}
+function flash(msg) {
+  if (!hasDoc) return;
+  let el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    el.className = 'toast';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+function askConfirm(msg) {
+  if (!hasDoc) return true;
+  try { return window.confirm(msg); } catch (e) { return true; }
+}
+function resetProgress() {
+  const inQuiz = state.screen === 'quiz';
+  const ok = askConfirm(inQuiz
+    ? '重置进度？累计已练题数和正确率会清零，本轮将从第 1 题重新开始；错题本保留。'
+    : '重置进度？累计已练题数和正确率会清零；错题本保留。');
+  if (!ok) return;
+  stats = { answered: 0, correct: 0 };
+  saveJSON(LS_STATS, stats);
+  if (inQuiz) {
+    startRound(state.mode, state.groupId);
+  } else {
+    if (state.screen === 'result') { state.screen = 'home'; state.queue = []; }
+    render();
+    flash('进度已重置，错题本已保留');
+  }
+}
+function clearWrong() {
+  if (!askConfirm('清空错题本？清空后无法恢复。')) return;
+  wrongBook = {};
+  saveJSON(LS_WRONG, wrongBook);
+  if (state.screen === 'quiz' && state.mode === 'wrong') {
+    state.screen = 'home';
+    state.queue = [];
+  }
+  render();
+  flash('错题本已清空');
+}
+function removeWrong(id) {
+  if (!wrongBook[id]) return;
+  delete wrongBook[id];
+  saveJSON(LS_WRONG, wrongBook);
+  render();
+}
+function onClick(e) {
+  const t = e.target;
+  const btn = t && t.closest ? t.closest('[data-action]') : null;
+  if (!btn) return;
+  const action = btn.dataset.action;
+  if (action === 'start-all') startRound('all', null);
+  else if (action === 'start-group') startRound('group', Number(btn.dataset.group));
+  else if (action === 'start-wrong') startRound('wrong', null);
+  else if (action === 'answer') answer(Number(btn.dataset.choice));
+  else if (action === 'next') next();
+  else if (action === 'home') goHome();
+  else if (action === 'restart') restartRound();
+  else if (action === 'reset') resetProgress();
+  else if (action === 'clear-wrong') clearWrong();
+  else if (action === 'remove-wrong') removeWrong(btn.dataset.id);
+}
+function onKeyDown(e) {
+  if (document.getElementById('app').hidden || e.defaultPrevented || e.repeat) return;
+  if (e.key === 'Enter' && e.target.closest?.('.mode-nav button, #app button:not(.next-btn)')) return;
+  if (state.screen !== 'quiz') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4') {
+    if (!state.answered) {
+      e.preventDefault();
+      answer(Number(e.key) - 1);
+    }
+  } else if (e.key === 'Enter') {
+    if (state.answered) {
+      e.preventDefault();
+      next();
+    }
+  }
+}
+function restoreRound() {
+  const round = loadJSON(LS_ROUND, null);
+  if (!round || !['quiz', 'result'].includes(round.screen) || !['group', 'all', 'wrong'].includes(round.mode)) return;
+  if (round.mode === 'group' && !TABLES[round.groupId]) return;
+  if (!Array.isArray(round.queue) || round.queue.some(id => !WORD_BY_ID.has(id))) return;
+  if (!Number.isInteger(round.index) || round.index < 0 || round.index >= round.queue.length) return;
+  const queue = round.queue.map(id => WORD_BY_ID.get(id));
+  const word = queue[round.index];
+  if (!Array.isArray(round.options) || round.options.length !== 4 || round.options[round.correctIndex] !== word.g) return;
+  const session = sanitizeStats(round.session);
+  if (session.answered !== round.index + Number(round.answered === true)) return;
+  Object.assign(state, round, { queue, session });
+}
+function boot() {
+  restoreRound();
+  wrongBook = sanitizeWrong(loadJSON(LS_WRONG, {}));
+  stats = sanitizeStats(loadJSON(LS_STATS, { answered: 0, correct: 0 }));
+  const app = document.getElementById('app');
+  app.addEventListener('click', onClick);
+  document.addEventListener('keydown', onKeyDown);
+  render();
+}
+if (hasDoc) boot();
+</script>
+<script id="cloze-data" type="application/json">
+[{"id":"catching_crabs","title":"Catching crabs","paragraphs":[{"number":1,"text":"In the fall of our final year at college, our mood changed. The idle days and relaxed atmosphere of the preceding summer semester had disappeared. We all started to get our heads down, studying late, and attendance at classes rose steeply again. We all sensed we were coming to the end of our stay here. We realized we would never get a chance like this again, and we became determined not to waste it. We knew that any errors at this stage would be costly. Most important of course were the final exams in April and May in the following year. No one wanted the humiliation of finishing last in class, so peer pressure to succeed was fierce. Libraries were even standing room only until the early hours of the morning.","blanks":[{"id":"catching_crabs__b001","number":1,"start":64,"end":68,"answer":"idle","options":["costly","fierce","idle","customary"],"gloss":"空闲的；懒惰的；懒散的","uncertain":false},{"id":"catching_crabs__b002","number":2,"start":104,"end":113,"answer":"preceding","options":["impulsive","preceding","customary","contented"],"gloss":"在前的；在先的；前面的","uncertain":false},{"id":"catching_crabs__b003","number":3,"start":204,"end":214,"answer":"attendance","options":["humiliation","attendance","promotion","acceptance"],"gloss":"出席人数","uncertain":false},{"id":"catching_crabs__b004","number":4,"start":231,"end":238,"answer":"steeply","options":["magically","anonymously","instinctively","steeply"],"gloss":"（增加或减少）大幅度地，急剧地","uncertain":false},{"id":"catching_crabs__b005","number":5,"start":450,"end":456,"answer":"costly","options":["costly","contented","fierce","impulsive"],"gloss":"代价高的；损失大的；昂贵的；（尤指）花太多钱的","uncertain":false},{"id":"catching_crabs__b006","number":6,"start":562,"end":573,"answer":"humiliation","options":["promotion","humiliation","attendance","resistance"],"gloss":"丢脸；羞辱","uncertain":false},{"id":"catching_crabs__b007","number":7,"start":634,"end":640,"answer":"fierce","options":["impulsive","fierce","lengthy","customary"],"gloss":"激烈的","uncertain":false}]},{"number":2,"text":"But there was something else. At the back of everyone’s mind was what we would do when we left university in a few months. Most people were looking either to continue their studies, or to find a white-collar job in a bank or local government, or anything which would pay them enough to secure a comfortable life in their early twenties, and then settle down with a family, a mortgage, and some hope of promotion.","blanks":[{"id":"catching_crabs__b008","number":8,"start":30,"end":60,"answer":"At the back of everyone’s mind","options":["Since time immemorial","The likes of","At the back of everyone’s mind","Fade away"],"gloss":"内心中觉得；下意识地觉得","uncertain":false},{"id":"catching_crabs__b009","number":9,"start":286,"end":292,"answer":"secure","options":["brace","secure","haul","criticize"],"gloss":"（先指经过大量努力）获得，得到","uncertain":false},{"id":"catching_crabs__b010","number":10,"start":375,"end":383,"answer":"mortgage","options":["deck","motorboat","mortgage","trap"],"gloss":"抵押贷款；按揭","uncertain":false},{"id":"catching_crabs__b011","number":11,"start":402,"end":411,"answer":"promotion","options":["resistance","attendance","promotion","humiliation"],"gloss":"提升；晋升","uncertain":false}]},{"number":3,"text":"During my customary visit home for Thanksgiving, inevitably my brothers and sisters kept asking me what I was planning to do. I thought they’d probably criticize me for my plans, so I told them what everyone else was thinking of doing.","blanks":[{"id":"catching_crabs__b012","number":12,"start":10,"end":19,"answer":"customary","options":["idle","fierce","impulsive","customary"],"gloss":"（人的行为）习惯性的；惯例的；合乎习俗的","uncertain":false},{"id":"catching_crabs__b013","number":13,"start":49,"end":59,"answer":"inevitably","options":["inevitably","steeply","anonymously","instinctively"],"gloss":"不可避免地","uncertain":false},{"id":"catching_crabs__b014","number":14,"start":152,"end":161,"answer":"criticize","options":["secure","criticize","haul","brace"],"gloss":"批评；指责","uncertain":false}]},{"number":4,"text":"My father was watching me but saying nothing. Late in the evening, he invited me to his study and poured us a drink.","blanks":[]},{"number":5,"text":"“So?” he said.","blanks":[]},{"number":6,"text":"“Er … so what?”","blanks":[]},{"number":7,"text":"“So what do you really want to do?” he asked.","blanks":[]},{"number":8,"text":"My father was a lawyer, and I had always assumed he wanted me to go to law school, and follow his path through life. So I hesitated.","blanks":[{"id":"catching_crabs__b015","number":15,"start":16,"end":22,"answer":"lawyer","options":["deck","lawyer","motorboat","cage"],"gloss":"律师","uncertain":false}]},{"number":9,"text":"Then I replied, “I want to travel, and I want to be a writer.”","blanks":[]},{"number":10,"text":"This was not the answer I thought he would expect. Travel? Where? A writer? About what? I instinctively braced myself for some resistance to the idea. I was certain he would dismiss it as impulsive.","blanks":[{"id":"catching_crabs__b016","number":16,"start":90,"end":103,"answer":"instinctively","options":["instinctively","anonymously","steeply","magically"],"gloss":"本能地","uncertain":false},{"id":"catching_crabs__b017","number":17,"start":104,"end":110,"answer":"braced","options":["moored","dismissed","criticized","braced"],"gloss":"准备迎接（令人不快的事）","uncertain":false},{"id":"catching_crabs__b018","number":18,"start":127,"end":137,"answer":"resistance","options":["attendance","resistance","promotion","humiliation"],"gloss":"（对新观念或改变的）反对；抗拒","uncertain":false},{"id":"catching_crabs__b019","number":19,"start":174,"end":181,"answer":"dismiss","options":["secure","brace","dismiss","haul"],"gloss":"拒绝考虑；不理会","uncertain":true},{"id":"catching_crabs__b020","number":20,"start":188,"end":197,"answer":"impulsive","options":["impulsive","contented","fierce","idle"],"gloss":"冲动的；草率的","uncertain":false}]},{"number":11,"text":"There was a long silence.","blanks":[]},{"number":12,"text":"“Interesting idea,” he said finally.","blanks":[]},{"number":13,"text":"There was another long silence.","blanks":[]},{"number":14,"text":"“I kind of wish I’d done that when I was your age.”","blanks":[]},{"number":15,"text":"I waited.","blanks":[]},{"number":16,"text":"“You have plenty of time. You don’t need to go immediately into a career which pays well. You need to find out what you really enjoy now, because if you don’t, you won’t be happy later.”","blanks":[]},{"number":17,"text":"“So how do I do this?”","blanks":[]},{"number":18,"text":"He thought for a moment. Then he said, “Look, it’s late. Let’s take the boat out tomorrow morning, just you and me. Maybe we can catch some crabs for dinner, and we can talk more.”","blanks":[]},{"number":19,"text":"It was a small motorboat, moored 10 minutes away, and my father had owned it for years. Early the next morning we set off along the estuary.","blanks":[{"id":"catching_crabs__b021","number":21,"start":15,"end":24,"answer":"motorboat","options":["estuary","cage","deck","motorboat"],"gloss":"摩托艇；汽艇","uncertain":false},{"id":"catching_crabs__b022","number":22,"start":26,"end":32,"answer":"moored","options":["braced","moored","dismissed","criticized"],"gloss":"系泊；（使）停泊","uncertain":false},{"id":"catching_crabs__b023","number":23,"start":114,"end":121,"answer":"set off","options":["set off","reached out","won over","rooted in"],"gloss":"出发；启程","uncertain":false},{"id":"catching_crabs__b024","number":24,"start":132,"end":139,"answer":"estuary","options":["mesh","deck","estuary","cage"],"gloss":"河口","uncertain":false}]},{"number":20,"text":"There was no surf on the coastal waters at that time of day, so it was a smooth half-hour ride. “Let’s see if we get lucky,” he said, picking up a mesh basket with a rope attached and throwing it into the sea.","blanks":[{"id":"catching_crabs__b025","number":25,"start":13,"end":17,"answer":"surf","options":["cage","surf","mesh","deck"],"gloss":"拍岸的浪花；冲浪","uncertain":false},{"id":"catching_crabs__b026","number":26,"start":147,"end":151,"answer":"mesh","options":["deck","surf","mesh","motorboat"],"gloss":"（用线或金属丝编织的）网状（织）物；网","uncertain":false}]},{"number":21,"text":"We waited a while, then my father stood up and said, “Give me a hand with this,” and we hauled up the crab cage onto the deck.","blanks":[{"id":"catching_crabs__b027","number":27,"start":88,"end":94,"answer":"hauled","options":["hauled","dismissed","criticized","braced"],"gloss":"拖；拉","uncertain":false},{"id":"catching_crabs__b028","number":28,"start":107,"end":111,"answer":"cage","options":["estuary","cage","surf","motorboat"],"gloss":"笼子","uncertain":false},{"id":"catching_crabs__b029","number":29,"start":121,"end":125,"answer":"deck","options":["deck","surf","mesh","estuary"],"gloss":"甲板","uncertain":false}]},{"number":22,"text":"Crabs fascinated me. They were so easy to catch. It wasn’t just that they crawled into such an obvious trap, but it seemed as if they couldn’t be bothered to crawl out again even when you took the lid off.","blanks":[{"id":"catching_crabs__b030","number":30,"start":103,"end":107,"answer":"trap","options":["estuary","trap","surf","deck"],"gloss":"（捕捉动物的）夹子，罗网，陷阱","uncertain":true},{"id":"catching_crabs__b031","number":31,"start":134,"end":157,"answer":"couldn’t be bothered to","options":["reached out","couldn’t be bothered to","set off","won over"],"gloss":"不想费心（做某事）；没兴趣（做某事）","uncertain":false}]},{"number":23,"text":"The cage was brimming with dozens of crabs piled high on top of each other. “Why don’t they try to escape?” I wondered aloud to my father.","blanks":[{"id":"catching_crabs__b032","number":32,"start":4,"end":8,"answer":"cage","options":["cage","estuary","motorboat","deck"],"gloss":"笼子","uncertain":false},{"id":"catching_crabs__b033","number":33,"start":13,"end":21,"answer":"brimming","options":["hauled","brimming","moored","braced"],"gloss":"充满（某种物质或情感）","uncertain":false},{"id":"catching_crabs__b034","number":34,"start":27,"end":33,"answer":"dozens","options":["motorboats","estuaries","dozens","decks"],"gloss":"许多；一打（12个）","uncertain":true}]},{"number":24,"text":"“Just watch them for a moment. Look at that one, there! He’s trying to climb out, but every time the other crabs pull him back in,” said my father.","blanks":[]},{"number":25,"text":"As we watched, the crab climbed up the mesh toward the lid, but just as it reached the top, one of its fellow crabs reached out and pulled it back. Several times the crab tried to escape, without luck.","blanks":[{"id":"catching_crabs__b035","number":35,"start":39,"end":43,"answer":"mesh","options":["estuary","motorboat","surf","mesh"],"gloss":"（用线或金属丝编织的）网状（织）物；网","uncertain":false},{"id":"catching_crabs__b036","number":36,"start":116,"end":127,"answer":"reached out","options":["set off","fade away","rooted in","reached out"],"gloss":"伸手去摸；伸手去拿","uncertain":false}]},{"number":26,"text":"“Now watch!” said my father. “He’s starting to get bored with this game.”","blanks":[]},{"number":27,"text":"Not only did the crab give up its lengthy struggle to escape, but it actually began to help stop other crabs from trying to escape. This was a signal of his acceptance of the easy way of life.","blanks":[{"id":"catching_crabs__b037","number":37,"start":34,"end":41,"answer":"lengthy","options":["lengthy","contented","impulsive","customary"],"gloss":"长时间的；过长的","uncertain":false},{"id":"catching_crabs__b038","number":38,"start":157,"end":167,"answer":"acceptance","options":["resistance","acceptance","promotion","clarity"],"gloss":"（对无法改变之事的）承受；接受（礼物、邀请、建议等）","uncertain":true}]},{"number":28,"text":"Suddenly, I got my father’s point. He looked at me. “Don’t get pulled back by the others,” he said. “Spend some time figuring out who you are and what you want in life. Think about what really interests you and what skills you have. Try to have some clarity about where you want to live, where you want to go, and how you want to work. And if you can’t answer these questions now, then take some time to find out. Because if you don’t, you’ll never be happy and contented.”","blanks":[{"id":"catching_crabs__b039","number":39,"start":250,"end":257,"answer":"clarity","options":["humiliation","acceptance","clarity","resistance"],"gloss":"清晰的思维（理解或记忆）能力；清楚；明确","uncertain":true},{"id":"catching_crabs__b040","number":40,"start":462,"end":471,"answer":"contented","options":["lengthy","impulsive","customary","contented"],"gloss":"满意的；满足的","uncertain":true}]},{"number":29,"text":"He paused.","blanks":[]},{"number":30,"text":"“So you want to travel?” he asked.","blanks":[]},{"number":31,"text":"“Yes,” I replied.","blanks":[]},{"number":32,"text":"“Better get you a passport. And you want to be a writer?”","blanks":[]},{"number":33,"text":"“I think so.”","blanks":[]},{"number":34,"text":"“Interesting choice. We’ve never had a writer in the family,” he said.","blanks":[]},{"number":35,"text":"My father started the motor and we set off back home.","blanks":[{"id":"catching_crabs__b041","number":41,"start":35,"end":42,"answer":"set off","options":["reached out","rooted in","won over","set off"],"gloss":"出发；启程","uncertain":false}]}]},{"id":"life_in_the_lanes","title":"Life in the lanes","paragraphs":[{"number":1,"text":"Finding somewhere to live as a newcomer to Shanghai can be a daunting task, as the city has many options to offer. Here, tourists can find the perfect blend of modernity and tradition. You can choose to live in a tall building with newly renovated modern flats, or you can opt for a place that speaks from Shanghai’s past. As a writer wishing to record the lives of ordinary Chinese people, what makes Shanghai unique to me is the presence of the old lane houses.","blanks":[{"id":"life_in_the_lanes__b001","number":1,"start":151,"end":156,"answer":"blend","options":["retirement","accommodation","digestion","blend"],"gloss":"（不同事物的）融合；融合；混合","uncertain":false},{"id":"life_in_the_lanes__b002","number":2,"start":160,"end":169,"answer":"modernity","options":["modernity","retirement","digestion","accommodation"],"gloss":"现代性","uncertain":false},{"id":"life_in_the_lanes__b003","number":3,"start":238,"end":247,"answer":"renovated","options":["strolled","greeted","chopped","renovated"],"gloss":"修复，翻新（建筑物或家具）","uncertain":false}]},{"number":2,"text":"These lane houses are called shikumen. They represent a traditional Shanghainese architectural style which combines Western and Chinese elements. Shikumen are arranged into a dense network of alleys, called longtang, where one could get lost. This traditional style of accommodation once was said to house about 60 percent of Shanghai’s downtown population. It now acts as an insight into Chinese culture.","blanks":[{"id":"life_in_the_lanes__b004","number":4,"start":175,"end":180,"answer":"dense","options":["wooden","stringed","dense","fragrant"],"gloss":"密集的；茂密的；稠密的","uncertain":false},{"id":"life_in_the_lanes__b005","number":5,"start":192,"end":198,"answer":"alleys","options":["alleys","retirement","digestion","laundry"],"gloss":"小巷；胡同","uncertain":false},{"id":"life_in_the_lanes__b006","number":6,"start":269,"end":282,"answer":"accommodation","options":["accommodation","retirement","dialect","laundry"],"gloss":"住处；工作场所","uncertain":false}]},{"number":3,"text":"When I first arrived in Shanghai for a five-month stay in last August, I found myself particularly drawn to the lanes. I was greeted by subtropical weather, humid and hot, the likes of which I had never before experienced in the U.K. Tucked away from the hustle and bustle of the busy streets, the lanes allowed me to find some calm just a few steps away from the chaos of the main thoroughfares. The lanes also gave me a chance to observe the daily lives of the local residents, and provided me with a fascinating insight into the importance of human connections.","blanks":[{"id":"life_in_the_lanes__b007","number":7,"start":125,"end":132,"answer":"greeted","options":["chopped","greeted","renovated","strolled"],"gloss":"最先被……感觉到；映入……眼帘；呈现在……面前；同……打招呼；迎接","uncertain":true},{"id":"life_in_the_lanes__b008","number":8,"start":136,"end":147,"answer":"subtropical","options":["stringed","subtropical","wooden","expressive"],"gloss":"亚热带的","uncertain":true},{"id":"life_in_the_lanes__b009","number":9,"start":157,"end":162,"answer":"humid","options":["humid","expressive","wooden","stringed"],"gloss":"（天气）潮湿（炎热）的","uncertain":true},{"id":"life_in_the_lanes__b010","number":10,"start":172,"end":184,"answer":"the likes of","options":["set off","at the back of everyone’s mind","the likes of","fade away"],"gloss":"那样的人或物；那种人或物","uncertain":false},{"id":"life_in_the_lanes__b011","number":11,"start":234,"end":245,"answer":"Tucked away","options":["The likes of","Tucked away","Rooted in","Fade away"],"gloss":"（某处所）位于安静之地","uncertain":false},{"id":"life_in_the_lanes__b012","number":12,"start":255,"end":272,"answer":"hustle and bustle","options":["hustle and bustle","since time immemorial","the likes of","at the back of everyone’s mind"],"gloss":"喧闹嘈杂","uncertain":false},{"id":"life_in_the_lanes__b013","number":13,"start":364,"end":369,"answer":"chaos","options":["retirement","blend","modernity","chaos"],"gloss":"混乱；杂乱","uncertain":false},{"id":"life_in_the_lanes__b014","number":14,"start":469,"end":478,"answer":"residents","options":["retirements","alleys","dialects","residents"],"gloss":"居民；住户","uncertain":false}]},{"number":4,"text":"My favourite aspect of life in the lanes was the community spirit. Many of my neighbours seemed to spend most of their days moving around and doing various things in the lane, whether it be hanging laundry, chopping vegetables, or just having a chat – it was all done outside their front doors.","blanks":[{"id":"life_in_the_lanes__b015","number":15,"start":198,"end":205,"answer":"laundry","options":["laundry","blend","digestion","retirement"],"gloss":"待洗的衣物","uncertain":true},{"id":"life_in_the_lanes__b016","number":16,"start":207,"end":215,"answer":"chopping","options":["chopping","greeting","strolling","renovating"],"gloss":"切；砍","uncertain":false}]},{"number":5,"text":"My neighbours consisted mainly of people over 70 years old, all of whom seemed to be happily enjoying a quiet retirement in the lane. One resident was nearing 100. Despite her age, she still strolled around the lane daily, feeding the cats and smiling pleasantly. She informed me she was born in the lane and was curious to ask me lots of questions. Where am I from? What do I do? Have I eaten yet? Am I used to Chinese food? Though we didn’t speak the same language, her young great-granddaughter would often translate my answers from English to the Shanghai dialect and I enjoyed these unique exchanges. I was fascinated to think of the long and rich life my neighbour had experienced growing up in Shanghai, along with the vast changes to the city she would have witnessed. She was also fascinated to learn more about my culture. We talked about the various people who had passed through the lane during her lifetime.","blanks":[{"id":"life_in_the_lanes__b017","number":17,"start":14,"end":23,"answer":"consisted","options":["greeted","strolled","consisted","renovated"],"gloss":"由……组成；由……构成","uncertain":false},{"id":"life_in_the_lanes__b018","number":18,"start":110,"end":120,"answer":"retirement","options":["digestion","retirement","laundry","dialect"],"gloss":"退休生活；退休；退职；退休年龄","uncertain":false},{"id":"life_in_the_lanes__b019","number":19,"start":138,"end":146,"answer":"resident","options":["alley","retirement","resident","dialect"],"gloss":"居民；住户","uncertain":false},{"id":"life_in_the_lanes__b020","number":20,"start":191,"end":199,"answer":"strolled","options":["consisted","strolled","renovated","greeted"],"gloss":"散步；漫步；溜达","uncertain":false},{"id":"life_in_the_lanes__b021","number":21,"start":560,"end":567,"answer":"dialect","options":["laundry","dialect","retirement","alley"],"gloss":"方言","uncertain":false}]},{"number":6,"text":"Life in the lane provided such a rich insight into Chinese culture. In the mornings, another neighbour, an elderly man, would sit outside his front door on a small bamboo chair and play the pipa. This is a traditional Chinese musical instrument, which is stringed and has a pear-shaped wooden body. It was amazing to hear the lively and expressive tunes. Other residents would get together in the afternoon to wash and prepare their vegetables and meat for the evening meal while chatting away. Every day around 6 p.m. they would begin cooking, and delicious fragrant smells of garlic, ginger, and chili would travel across the lane. Once dinnertime had ended, they would leave rice and small pieces of meat for the cats outside their doors before beginning a slow walk to aid digestion.","blanks":[{"id":"life_in_the_lanes__b022","number":22,"start":255,"end":263,"answer":"stringed","options":["stringed","dense","humid","subtropical"],"gloss":"有弦的","uncertain":false},{"id":"life_in_the_lanes__b023","number":23,"start":286,"end":292,"answer":"wooden","options":["wooden","fragrant","expressive","blooming"],"gloss":"木质的","uncertain":false},{"id":"life_in_the_lanes__b024","number":24,"start":337,"end":347,"answer":"expressive","options":["expressive","stringed","wooden","dense"],"gloss":"富于感情的；明确表露想法的","uncertain":false},{"id":"life_in_the_lanes__b025","number":25,"start":361,"end":370,"answer":"residents","options":["residents","dialects","alleys","retirements"],"gloss":"居民；住户","uncertain":false},{"id":"life_in_the_lanes__b026","number":26,"start":559,"end":567,"answer":"fragrant","options":["wooden","expressive","fragrant","stringed"],"gloss":"香的；芳香的","uncertain":false},{"id":"life_in_the_lanes__b027","number":27,"start":578,"end":584,"answer":"garlic","options":["garlic","retirement","laundry","dialect"],"gloss":"（大）蒜","uncertain":false},{"id":"life_in_the_lanes__b028","number":28,"start":586,"end":592,"answer":"ginger","options":["chaos","ginger","digestion","accommodation"],"gloss":"姜；姜粉","uncertain":false},{"id":"life_in_the_lanes__b029","number":29,"start":777,"end":786,"answer":"digestion","options":["dialect","laundry","digestion","retirement"],"gloss":"消化（过程）","uncertain":false}]},{"number":7,"text":"I was often attracted by the dizzying variety of laundry hanging from the washing lines. I observed that on warm, sunny days, the lane would quickly become full of colour, in the form of drying clothes and bed sheets. Every door in the lane was surrounded by blooming green plants. Neighbours would unfold chairs and sit outside their doors, drinking green tea and people watching.","blanks":[{"id":"life_in_the_lanes__b030","number":30,"start":29,"end":37,"answer":"dizzying","options":["stringed","wooden","dense","dizzying"],"gloss":"令人眼花缭乱的；使人眩晕的；让人头昏眼花的","uncertain":false},{"id":"life_in_the_lanes__b031","number":31,"start":49,"end":56,"answer":"laundry","options":["retirement","blend","digestion","laundry"],"gloss":"待洗的衣物","uncertain":true},{"id":"life_in_the_lanes__b032","number":32,"start":259,"end":267,"answer":"blooming","options":["blooming","wooden","stringed","expressive"],"gloss":"有花的；开着花的","uncertain":false},{"id":"life_in_the_lanes__b033","number":33,"start":365,"end":380,"answer":"people watching","options":["people watching","strolling","collaborating","flocking"],"gloss":"（尤其在公共场合）花时间观察别人","uncertain":false}]},{"number":8,"text":"Each lane in Shanghai feels so intimate. Each is a tiny neighbourhood that represents a very personal story of China. As a foreign tourist, the unique experience of living in a lane allowed me to get closer to the richness of the local culture. Every time I stepped into my lane, the huge city suddenly felt like a tiny village where everyone knew each other. Living in the lane for a few months taught me about the strong sense of community that is so intrinsic to Chinese society. On a simple level, I also learned that pleasure can be found in the small things in life: food, people, and sunshine.","blanks":[]}]},{"id":"is_social_media_good_for_us","title":"Is social media good for us?","paragraphs":[{"number":1,"text":"Nowadays, it seems that many people are constantly scrolling through social media feeds when they are at home with family or out with friends. There is an argument that social media, rather than cementing our relationships, is actually driving us apart. Is that true?","blanks":[{"id":"is_social_media_good_for_us__b001","number":1,"start":51,"end":60,"answer":"scrolling","options":["bombarding","provoking","scrolling","cementing"],"gloss":"（计算机屏幕上的信息）上下滚动；滚屏；以滚动读；（用于正式文件书写的）卷轴；卷轴","uncertain":false},{"id":"is_social_media_good_for_us__b002","number":2,"start":195,"end":204,"answer":"cementing","options":["consulting","cementing","bombarding","provoking"],"gloss":"加强；巩固；水泥","uncertain":false}]},{"number":2,"text":"Well, some people consider that social media is somewhat replacing our close friendships with unreal and inauthentic relationships. Our growing lists of friends on social media often include people we barely know. But we are bombarded with news about their lives, the details of which usually show their finest moments. This often makes us feel uneasy, because we worry that our lives are inferior as we compare them to others’. When I’m scrolling through the carefully crafted identities of people I follow on social networking sites, it’s not uncommon for me to start having doubts about my attractiveness, job, experiences, and even my family and friends. It can be a negative experience, resulting in low self-esteem.","blanks":[{"id":"is_social_media_good_for_us__b003","number":3,"start":105,"end":116,"answer":"inauthentic","options":["malicious","inauthentic","slim","uneasy"],"gloss":"假的；不可信的；不可靠的","uncertain":false},{"id":"is_social_media_good_for_us__b004","number":4,"start":225,"end":234,"answer":"bombarded","options":["bombarded","collaborated","initiated","consulted"],"gloss":"轰炸般对待（如大肆批评、连珠炮似的提问、大量提供信息）；（用炮火长时间）轰炸","uncertain":false},{"id":"is_social_media_good_for_us__b005","number":5,"start":345,"end":351,"answer":"uneasy","options":["uneasy","interpersonal","statistical","malicious"],"gloss":"心神不安的；不自在的；忧虑的","uncertain":false},{"id":"is_social_media_good_for_us__b006","number":6,"start":438,"end":447,"answer":"scrolling","options":["consulting","scrolling","collaborating","disrupting"],"gloss":"（计算机屏幕上的信息）上下滚动；滚屏；以滚动读；（用于正式文件书写的）卷轴；卷轴","uncertain":false},{"id":"is_social_media_good_for_us__b007","number":7,"start":545,"end":553,"answer":"uncommon","options":["uneasy","uncommon","interpersonal","malicious"],"gloss":"罕见的；不平常的","uncertain":false}]},{"number":3,"text":"Another concern is that social media gives people platforms to share their opinions anonymously, sometimes spreading hurt. Internet trolls post malicious and often fake information, with the intention of hurting and disrupting online communities, or provoking hate campaigns. Cyberbullying is also a growing concern for young people, which has, in some cases, led to severe consequences.","blanks":[{"id":"is_social_media_good_for_us__b008","number":8,"start":84,"end":95,"answer":"anonymously","options":["merely","steeply","anonymously","magically"],"gloss":"匿名地","uncertain":false},{"id":"is_social_media_good_for_us__b009","number":9,"start":132,"end":138,"answer":"trolls","options":["snowdrifts","gardeners","trolls","memberships"],"gloss":"\"钓鱼者\"；引战者，喷子（仅仅为了引起别人的回应而在网络上发布攻击性或令人反感的内容的人）","uncertain":false},{"id":"is_social_media_good_for_us__b010","number":10,"start":144,"end":153,"answer":"malicious","options":["uncommon","malicious","uneasy","interpersonal"],"gloss":"怀有恶意的；恶毒的","uncertain":false},{"id":"is_social_media_good_for_us__b011","number":11,"start":164,"end":168,"answer":"fake","options":["fake","uneasy","swift","slim"],"gloss":"假的；假冒的；赝品；假货","uncertain":false},{"id":"is_social_media_good_for_us__b012","number":12,"start":191,"end":200,"answer":"intention","options":["establishment","snowdrift","membership","intention"],"gloss":"打算；意图；目的","uncertain":false},{"id":"is_social_media_good_for_us__b013","number":13,"start":216,"end":226,"answer":"disrupting","options":["disrupting","consulting","scrolling","collaborating"],"gloss":"扰乱；使混乱","uncertain":false},{"id":"is_social_media_good_for_us__b014","number":14,"start":250,"end":259,"answer":"provoking","options":["scrolling","provoking","consulting","bombarding"],"gloss":"激起；引起","uncertain":false},{"id":"is_social_media_good_for_us__b015","number":15,"start":276,"end":289,"answer":"Cyberbullying","options":["Cyberbullying","Membership","Establishment","Intention"],"gloss":"网络霸凌","uncertain":false}]},{"number":4,"text":"However, there is growing scientific evidence that social media can actually be beneficial for us. There are studies revealing the relationship between social networking sites and a concept called “social capital,” a term from sociology. It involves the potential of individuals to secure benefits and invent solutions to problems through membership in social networks. For instance, having social capital means your neighbors might help dig you out of a snowdrift or a group of friends provide you with emotional support. The idea behind the relationship between social media and social capital is that communication of all forms helps build interpersonal relationships. Face-to-face communication is common for very close relationships, such as those we have with our parents or best friends. Social media, however, helps the establishment of relationships with people with whom we have weak ties, like colleagues or casual acquaintances. This is important because although we may not be close to these people, they can provide us with useful information, innovative ideas, and future opportunities.","blanks":[{"id":"is_social_media_good_for_us__b016","number":16,"start":339,"end":349,"answer":"membership","options":["intention","membership","establishment","snowdrift"],"gloss":"会员资格；成员资格","uncertain":false},{"id":"is_social_media_good_for_us__b017","number":17,"start":455,"end":464,"answer":"snowdrift","options":["troll","snowdrift","gardener","follower"],"gloss":"（风吹成的）雪堆","uncertain":false},{"id":"is_social_media_good_for_us__b018","number":18,"start":643,"end":656,"answer":"interpersonal","options":["uneasy","uncommon","interpersonal","slim"],"gloss":"人与人之间的；人际关系的","uncertain":false},{"id":"is_social_media_good_for_us__b019","number":19,"start":828,"end":841,"answer":"establishment","options":["intention","establishment","snowdrift","membership"],"gloss":"建立；设立；机构，单位（尤指企业、商店等）","uncertain":false}]},{"number":5,"text":"Even ephemeral relationships can be unexpectedly powerful sometimes. There are sites that connect neighbors together. For example, people can share up-to-date local information about cleaners, gardeners, or other service providers. There are also sites where college students share knowledge, asking and answering each other’s questions. You may spend weeks on a statistical problem, consulting textbooks and lecture notes, but still not figure it out. Finally, you post your problem on a site, with slim hopes of getting any relevant feedback. Minutes later, however, you are amazed as someone you don’t know and will probably never meet gives you an enlightening piece of advice that helps you solve the problem.","blanks":[{"id":"is_social_media_good_for_us__b020","number":20,"start":5,"end":14,"answer":"ephemeral","options":["enlightening","swift","slim","ephemeral"],"gloss":"短暂的；只流行一时的","uncertain":false},{"id":"is_social_media_good_for_us__b021","number":21,"start":36,"end":48,"answer":"unexpectedly","options":["anonymously","unexpectedly","steeply","merely"],"gloss":"意想不到地","uncertain":false},{"id":"is_social_media_good_for_us__b022","number":22,"start":193,"end":202,"answer":"gardeners","options":["snowdrifts","trolls","intentions","gardeners"],"gloss":"园艺工人；园丁；花匠","uncertain":false},{"id":"is_social_media_good_for_us__b023","number":23,"start":363,"end":374,"answer":"statistical","options":["malicious","swift","statistical","slim"],"gloss":"统计（学）的","uncertain":false},{"id":"is_social_media_good_for_us__b024","number":24,"start":384,"end":394,"answer":"consulting","options":["consulting","bombarding","scrolling","provoking"],"gloss":"查阅；咨询；请教","uncertain":false},{"id":"is_social_media_good_for_us__b025","number":25,"start":500,"end":504,"answer":"slim","options":["inauthentic","slim","uneasy","malicious"],"gloss":"（数量或数字）微小的；苗条的；修长的","uncertain":false},{"id":"is_social_media_good_for_us__b026","number":26,"start":652,"end":664,"answer":"enlightening","options":["uneasy","ephemeral","interpersonal","enlightening"],"gloss":"启迪的；使人增进知识的；令人豁然开朗的","uncertain":false}]},{"number":6,"text":"Social media also makes it easier to collaborate. It can bring together like-minded people with a common aim or purpose. For example, when Kenya was suffering from a severe drought and thousands of people were dying, a Kenyan television journalist called for aid via social media sites, alongside traditional forms of media. The reaction was swift and overwhelming, with the equivalent of about 10 million dollars collected within just two weeks.","blanks":[{"id":"is_social_media_good_for_us__b027","number":27,"start":37,"end":48,"answer":"collaborate","options":["bombard","consult","cement","collaborate"],"gloss":"合作；协作","uncertain":false},{"id":"is_social_media_good_for_us__b028","number":28,"start":219,"end":225,"answer":"Kenyan","options":["statistical","malicious","Viennese","Kenyan"],"gloss":"肯尼亚的；肯尼亚人的；肯尼亚人","uncertain":false},{"id":"is_social_media_good_for_us__b029","number":29,"start":342,"end":347,"answer":"swift","options":["slim","statistical","swift","uneasy"],"gloss":"迅速的；立刻的","uncertain":false}]},{"number":7,"text":"The Kenyans for Kenya initiative marked the first time that ordinary people in Africa worked together in this way to save lives. So how did the social media posts initiate such an impressive response? Well, we should not think of social media as just one thing. There are different kinds of applications that are all linked together to enable people to communicate. Each of these applications has a variety of tools that let people interact in different ways. When a celebrity posts a picture, there may be thousands of shares, likes, comments, and so on. That is a sign of a community forming around this particular person. When someone has millions of followers, their influence can become significant.","blanks":[{"id":"is_social_media_good_for_us__b030","number":30,"start":4,"end":11,"answer":"Kenyans","options":["Viennese","Gardeners","Kenyans","Austrians"],"gloss":"肯尼亚的；肯尼亚人的；肯尼亚人","uncertain":false},{"id":"is_social_media_good_for_us__b031","number":31,"start":163,"end":171,"answer":"initiate","options":["initiate","cement","consult","bombard"],"gloss":"开始实施；发起（重要的事，如正式的程序或新计划）","uncertain":false},{"id":"is_social_media_good_for_us__b032","number":32,"start":317,"end":323,"answer":"linked","options":["bombarded","consulted","linked","scrolled"],"gloss":"连接；联系","uncertain":false},{"id":"is_social_media_good_for_us__b033","number":33,"start":432,"end":440,"answer":"interact","options":["interact","bombard","consult","cement"],"gloss":"交流；交往；互相往来","uncertain":false},{"id":"is_social_media_good_for_us__b034","number":34,"start":654,"end":663,"answer":"followers","options":["establishments","followers","gardeners","memberships"],"gloss":"粉丝；关注者；支持者；追随者","uncertain":false}]},{"number":8,"text":"So is social media good for us? The answer is that it can be – if used with positive intent. Although social media can disrupt relationships and cause upset, it can also be used as a collaborative tool to do good, given its reach and influence. Many feel that to ensure this, we must become more literate in social media. People, especially the younger generations, tend to assume that they’re born knowing how to use social media. Actually, we should teach social media skills and not wait for people to get into trouble while they figure things out themselves. After all, how we see social media and how we decide to use it is the key. Social media is a blank canvas, and we are the ones painting on it.","blanks":[{"id":"is_social_media_good_for_us__b035","number":35,"start":119,"end":126,"answer":"disrupt","options":["bombard","provoke","disrupt","consult"],"gloss":"扰乱；使混乱","uncertain":false}]}]},{"id":"the_beautiful_blue_danube","title":"The beautiful blue Danube","paragraphs":[{"number":1,"text":"“Vienna, Vienna, you alone will always be the city of my dreams ...” The famous song perfectly summarizes the longing to visit this most musical of cities that is felt by so many. To music lovers, merely hearing the name of the city evokes the melodies of waltzes, the best known of which is surely “The Blue Danube”, composed by Vienna’s favorite musical son, Johann Strauss the Younger.","blanks":[{"id":"the_beautiful_blue_danube__b001","number":1,"start":1,"end":7,"answer":"Vienna","options":["the Austro-Hungarian Empire","Vienna","the Austrian Empire","the Danube"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b002","number":2,"start":9,"end":15,"answer":"Vienna","options":["The Blue Danube","Vienna","the Austrian Empire","the Austro-Hungarian Empire"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b003","number":3,"start":95,"end":105,"answer":"summarizes","options":["commissions","delights","summarizes","composes"],"gloss":"总结；概括；概述","uncertain":true},{"id":"the_beautiful_blue_danube__b004","number":4,"start":197,"end":203,"answer":"merely","options":["merely","steeply","magically","anonymously"],"gloss":"只是；仅仅是","uncertain":false},{"id":"the_beautiful_blue_danube__b005","number":5,"start":233,"end":239,"answer":"evokes","options":["commissions","evokes","summarizes","composes"],"gloss":"引起；唤起（某人强烈的感情或回忆）","uncertain":false},{"id":"the_beautiful_blue_danube__b006","number":6,"start":244,"end":252,"answer":"melodies","options":["chimes","venues","masterpieces","melodies"],"gloss":"歌曲；旋律；音调","uncertain":false},{"id":"the_beautiful_blue_danube__b007","number":7,"start":256,"end":263,"answer":"waltzes","options":["lyrics","courtyards","waltzes","chimes"],"gloss":"华尔兹舞曲；圆舞曲","uncertain":false},{"id":"the_beautiful_blue_danube__b008","number":8,"start":300,"end":315,"answer":"The Blue Danube","options":["Vienna Men’s Choral Society","The Blue Danube","Vienna New Year’s Concert","the Austro-Hungarian Empire"],"gloss":"（蓝色的多瑙河）（圆舞曲名）","uncertain":false},{"id":"the_beautiful_blue_danube__b009","number":9,"start":318,"end":326,"answer":"composed","options":["composed","flocked","delighted","crushed"],"gloss":"作曲","uncertain":false},{"id":"the_beautiful_blue_danube__b010","number":10,"start":330,"end":336,"answer":"Vienna","options":["Beethoven","the Austrian Empire","Mozart","Vienna"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b011","number":11,"start":361,"end":387,"answer":"Johann Strauss the Younger","options":["Haydn","Mozart","Beethoven","Johann Strauss the Younger"],"gloss":"小施特劳斯（1825—1899，奥地利作曲家）","uncertain":true}]},{"number":2,"text":"Today, Strauss’s magnificent work is regarded as a masterpiece of Western classical music. It is an unofficial national anthem in Austria and always marks the conclusion of the Vienna New Year’s Concert. For people across the world, even those of us with no interest in this style of music, its rhythm is instantly recognizable. However, few of us have heard the piece as it was originally intended.","blanks":[{"id":"the_beautiful_blue_danube__b012","number":12,"start":17,"end":28,"answer":"magnificent","options":["tender","recognizable","magnificent","mediocre"],"gloss":"宏伟的；壮丽的；华丽的","uncertain":false},{"id":"the_beautiful_blue_danube__b013","number":13,"start":51,"end":62,"answer":"masterpiece","options":["melody","masterpiece","waltz","sensation"],"gloss":"杰作；名作；佳作；代表作","uncertain":false},{"id":"the_beautiful_blue_danube__b014","number":14,"start":74,"end":89,"answer":"classical music","options":["classical music","melody","waltz","national anthem"],"gloss":"古典音乐","uncertain":true},{"id":"the_beautiful_blue_danube__b015","number":15,"start":111,"end":126,"answer":"national anthem","options":["folk music","classical music","national anthem","melody"],"gloss":"国歌","uncertain":false},{"id":"the_beautiful_blue_danube__b016","number":16,"start":130,"end":137,"answer":"Austria","options":["Vienna Men’s Choral Society","Austria","the Danube","The Blue Danube"],"gloss":"奥地利（欧洲中部国家）","uncertain":false},{"id":"the_beautiful_blue_danube__b017","number":17,"start":177,"end":202,"answer":"Vienna New Year’s Concert","options":["Beethoven","the Danube","Vienna New Year’s Concert","Vienna Men’s Choral Society"],"gloss":"维也纳新年音乐会","uncertain":false},{"id":"the_beautiful_blue_danube__b018","number":18,"start":315,"end":327,"answer":"recognizable","options":["tender","magnificent","mediocre","recognizable"],"gloss":"容易认出的；易于识别的","uncertain":false}]},{"number":3,"text":"Strauss was commissioned to write a choral work by the Vienna Men’s Choral Society in 1865, but the composer couldn’t start work because of other commitments. The next year, following an Austrian military defeat that had crushed the spirits of the Viennese, Strauss decided to complete the commission and create a song to improve the country’s mood. Born in one of Vienna’s suburbs, Strauss had always loved his city and its river, the Danube. He wanted to create a musical piece expressing his attachment to them and took his work’s title from a line in a poem: “By the Danube, beautiful blue Danube.”","blanks":[{"id":"the_beautiful_blue_danube__b019","number":19,"start":12,"end":24,"answer":"commissioned","options":["evoked","commissioned","summarized","crushed"],"gloss":"正式委托（谱写、制作、创作或完成）；调查团；考察团；委员会","uncertain":false},{"id":"the_beautiful_blue_danube__b020","number":20,"start":36,"end":42,"answer":"choral","options":["choral","well-informed","tender","carefree"],"gloss":"合唱的","uncertain":false},{"id":"the_beautiful_blue_danube__b021","number":21,"start":55,"end":82,"answer":"Vienna Men’s Choral Society","options":["Beethoven","Vienna Men’s Choral Society","the Danube","Vienna New Year’s Concert"],"gloss":"维也纳男子合唱团","uncertain":false},{"id":"the_beautiful_blue_danube__b022","number":22,"start":100,"end":108,"answer":"composer","options":["lawyer","astronaut","composer","gardener"],"gloss":"作曲家","uncertain":false},{"id":"the_beautiful_blue_danube__b023","number":23,"start":187,"end":195,"answer":"Austrian","options":["atmospheric","Austrian","impulsive","aristocratic"],"gloss":"奥地利的；奥地利人的","uncertain":false},{"id":"the_beautiful_blue_danube__b024","number":24,"start":221,"end":228,"answer":"crushed","options":["flocked","summarized","delighted","crushed"],"gloss":"破坏，毁坏（某人的信心或幸福）；压坏；压伤；挤压变形","uncertain":false},{"id":"the_beautiful_blue_danube__b025","number":25,"start":248,"end":256,"answer":"Viennese","options":["melody","Viennese","composer","waltz"],"gloss":"维也纳（市）人；维也纳（市）的；维也纳（市）人的","uncertain":false},{"id":"the_beautiful_blue_danube__b026","number":26,"start":290,"end":300,"answer":"commission","options":["attachment","venue","sensation","commission"],"gloss":"正式委托（谱写、制作、创作或完成）；调查团；考察团；委员会","uncertain":false},{"id":"the_beautiful_blue_danube__b027","number":27,"start":365,"end":371,"answer":"Vienna","options":["Beethoven","Mozart","the Austro-Hungarian Empire","Vienna"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b028","number":28,"start":374,"end":381,"answer":"suburbs","options":["melodies","venues","suburbs","waltzes"],"gloss":"郊区；近郊；城镇","uncertain":false},{"id":"the_beautiful_blue_danube__b029","number":29,"start":432,"end":442,"answer":"the Danube","options":["the Austrian Empire","the Austro-Hungarian Empire","the Danube","Austria"],"gloss":"多瑙河（欧洲）","uncertain":false},{"id":"the_beautiful_blue_danube__b030","number":30,"start":495,"end":505,"answer":"attachment","options":["sensation","masterpiece","attachment","melody"],"gloss":"喜爱；爱慕；依恋","uncertain":false},{"id":"the_beautiful_blue_danube__b031","number":31,"start":567,"end":577,"answer":"the Danube","options":["Austria","the Austro-Hungarian Empire","the Danube","the Austrian Empire"],"gloss":"多瑙河（欧洲）","uncertain":false}]},{"number":4,"text":"When “The Blue Danube” was first presented as a choral piece with singable words in February 1867, the audience showed little interest in it, possibly due to the mediocre lyrics. But when Strauss adapted it into an orchestral version and introduced it to the world later that year in Paris, it caused a sensation.","blanks":[{"id":"the_beautiful_blue_danube__b032","number":32,"start":6,"end":21,"answer":"The Blue Danube","options":["Vienna Men’s Choral Society","Vienna New Year’s Concert","the Austro-Hungarian Empire","The Blue Danube"],"gloss":"（蓝色的多瑙河）（圆舞曲名）","uncertain":false},{"id":"the_beautiful_blue_danube__b033","number":33,"start":48,"end":54,"answer":"choral","options":["choral","carefree","well-informed","tender"],"gloss":"合唱的","uncertain":false},{"id":"the_beautiful_blue_danube__b034","number":34,"start":162,"end":170,"answer":"mediocre","options":["aristocratic","mediocre","well-informed","carefree"],"gloss":"不太好的","uncertain":false},{"id":"the_beautiful_blue_danube__b035","number":35,"start":171,"end":177,"answer":"lyrics","options":["suburbs","masterpieces","lyrics","chimes"],"gloss":"歌词","uncertain":false},{"id":"the_beautiful_blue_danube__b036","number":36,"start":215,"end":225,"answer":"orchestral","options":["aristocratic","orchestral","impulsive","atmospheric"],"gloss":"管弦乐队的；为管弦乐队创作的","uncertain":false},{"id":"the_beautiful_blue_danube__b037","number":37,"start":303,"end":312,"answer":"sensation","options":["sensation","chime","melody","venue"],"gloss":"轰动；激动；引起轰动的人（事）","uncertain":false}]},{"number":5,"text":"The tune’s joyful melody, possibly the catchiest piece of classical music ever written, won over the public. It captured the carefree personality of Vienna. Since then, it has become a famous part of Austrian musical history and an enduring symbol of Vienna. The music remains deeply rooted in Viennese life and invariably features in any classical musical performance in the city. As the chimes of midnight fade away on New Year’s Day across Austria’s capital, the opening notes of “The Blue Danube” echo across squares and courtyards as people prepare to dance in the new year.","blanks":[{"id":"the_beautiful_blue_danube__b038","number":38,"start":18,"end":24,"answer":"melody","options":["chime","sensation","attachment","melody"],"gloss":"歌曲；旋律；音调","uncertain":false},{"id":"the_beautiful_blue_danube__b039","number":39,"start":39,"end":48,"answer":"catchiest","options":["most mediocre","most aristocratic","catchiest","most well-informed"],"gloss":"（曲调或话语）悦耳易记的","uncertain":false},{"id":"the_beautiful_blue_danube__b040","number":40,"start":58,"end":73,"answer":"classical music","options":["national anthem","attachment","classical music","waltz"],"gloss":"古典音乐","uncertain":true},{"id":"the_beautiful_blue_danube__b041","number":41,"start":88,"end":96,"answer":"won over","options":["won over","rooted in","set off","reached out"],"gloss":"（通过劝说或示好以）获得（某人的支持或友谊）；把（某人）争取过来","uncertain":false},{"id":"the_beautiful_blue_danube__b042","number":42,"start":112,"end":120,"answer":"captured","options":["summarized","captured","delighted","composed"],"gloss":"代表（特点）；表现，体现（感情、气氛）；（尤指在战争中）俘虏，擒获，占领，夺取","uncertain":false},{"id":"the_beautiful_blue_danube__b043","number":43,"start":125,"end":133,"answer":"carefree","options":["choral","recognizable","carefree","well-informed"],"gloss":"无忧无虑的；无牵挂的","uncertain":false},{"id":"the_beautiful_blue_danube__b044","number":44,"start":149,"end":155,"answer":"Vienna","options":["Vienna","the Danube","Mozart","Beethoven"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b045","number":45,"start":200,"end":208,"answer":"Austrian","options":["Austrian","tender","carefree","well-informed"],"gloss":"奥地利的；奥地利人的","uncertain":false},{"id":"the_beautiful_blue_danube__b046","number":46,"start":251,"end":257,"answer":"Vienna","options":["Vienna","the Austro-Hungarian Empire","Mozart","the Danube"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b047","number":47,"start":284,"end":293,"answer":"rooted in","options":["rooted in","won over","fade away","tucked away"],"gloss":"根源在于；由……产生","uncertain":false},{"id":"the_beautiful_blue_danube__b048","number":48,"start":294,"end":302,"answer":"Viennese","options":["mediocre","choral","atmospheric","Viennese"],"gloss":"维也纳（市）人；维也纳（市）的；维也纳（市）人的","uncertain":false},{"id":"the_beautiful_blue_danube__b049","number":49,"start":312,"end":322,"answer":"invariably","options":["steeply","invariably","anonymously","merely"],"gloss":"始终不变地；总是","uncertain":false},{"id":"the_beautiful_blue_danube__b050","number":50,"start":389,"end":395,"answer":"chimes","options":["venues","attachments","suburbs","chimes"],"gloss":"钟声；鸣响；（钟）鸣响；敲响","uncertain":true},{"id":"the_beautiful_blue_danube__b051","number":51,"start":408,"end":417,"answer":"fade away","options":["rooted in","won over","fade away","reached out"],"gloss":"逐渐消失","uncertain":true},{"id":"the_beautiful_blue_danube__b052","number":52,"start":443,"end":450,"answer":"Austria","options":["Vienna Men’s Choral Society","the Danube","Vienna New Year’s Concert","Austria"],"gloss":"奥地利（欧洲中部国家）","uncertain":false},{"id":"the_beautiful_blue_danube__b053","number":53,"start":484,"end":499,"answer":"The Blue Danube","options":["Vienna New Year’s Concert","the Austro-Hungarian Empire","Vienna Men’s Choral Society","The Blue Danube"],"gloss":"（蓝色的多瑙河）（圆舞曲名）","uncertain":false},{"id":"the_beautiful_blue_danube__b054","number":54,"start":501,"end":505,"answer":"echo","options":["compose","flock","summarize","echo"],"gloss":"（声音）回响，发出回声","uncertain":false},{"id":"the_beautiful_blue_danube__b055","number":55,"start":525,"end":535,"answer":"courtyards","options":["melodies","courtyards","attachments","waltzes"],"gloss":"庭院；院子","uncertain":false}]},{"number":6,"text":"However, it is not the only musical piece that people associate with Vienna. The city also has a rich and productive musical history that few others can rival. Classical music is so strongly related to Vienna because of its status as a musical hub in Europe in the 18th and 19th centuries. Many famous composers and musicians flocked to the city at this time in order to build their reputations and learn from other masters, leading this era to be known as the Viennese Classical Period. Besides Strauss, Beethoven, Mozart, and Haydn are the most prestigious of the many composers who lived in the city and composed many of their remarkable works there, strengthening Vienna’s reputation as a classical music hot spot.","blanks":[{"id":"the_beautiful_blue_danube__b056","number":56,"start":69,"end":75,"answer":"Vienna","options":["the Danube","the Austrian Empire","Vienna","the Austro-Hungarian Empire"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b057","number":57,"start":160,"end":175,"answer":"Classical music","options":["Scenery","Melody","Classical music","National anthem"],"gloss":"古典音乐","uncertain":true},{"id":"the_beautiful_blue_danube__b058","number":58,"start":202,"end":208,"answer":"Vienna","options":["Vienna","the Austro-Hungarian Empire","The Blue Danube","the Austrian Empire"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b059","number":59,"start":244,"end":247,"answer":"hub","options":["melody","hub","attachment","masterpiece"],"gloss":"（地域、系统、活动等的）中心，枢纽","uncertain":false},{"id":"the_beautiful_blue_danube__b060","number":60,"start":302,"end":311,"answer":"composers","options":["lawyers","composers","gardeners","astronauts"],"gloss":"作曲家","uncertain":false},{"id":"the_beautiful_blue_danube__b061","number":61,"start":326,"end":333,"answer":"flocked","options":["composed","summarized","evoked","flocked"],"gloss":"成群结队地去；蜂拥而至；（羊或鸟）群","uncertain":false},{"id":"the_beautiful_blue_danube__b062","number":62,"start":461,"end":469,"answer":"Viennese","options":["Viennese","mediocre","atmospheric","aristocratic"],"gloss":"维也纳（市）人；维也纳（市）的；维也纳（市）人的","uncertain":false},{"id":"the_beautiful_blue_danube__b063","number":63,"start":505,"end":514,"answer":"Beethoven","options":["Brahms","Beethoven","Johann Strauss the Younger","Schubert"],"gloss":"贝多芬（Ludwig van Beethoven，1770—1827，德国作曲家）","uncertain":false},{"id":"the_beautiful_blue_danube__b064","number":64,"start":516,"end":522,"answer":"Mozart","options":["Johann Strauss the Younger","Brahms","Mozart","Schubert"],"gloss":"莫扎特（Wolfgang Amadeus Mozart，1756—1791，奥地利作曲家）","uncertain":false},{"id":"the_beautiful_blue_danube__b065","number":65,"start":528,"end":533,"answer":"Haydn","options":["Brahms","Haydn","Schubert","Johann Strauss the Younger"],"gloss":"海顿（Franz Joseph Haydn，1732—1809，奥地利作曲家）","uncertain":false},{"id":"the_beautiful_blue_danube__b066","number":66,"start":571,"end":580,"answer":"composers","options":["astronauts","gardeners","lawyers","composers"],"gloss":"作曲家","uncertain":false},{"id":"the_beautiful_blue_danube__b067","number":67,"start":607,"end":615,"answer":"composed","options":["crushed","flocked","composed","delighted"],"gloss":"作曲","uncertain":false},{"id":"the_beautiful_blue_danube__b068","number":68,"start":668,"end":674,"answer":"Vienna","options":["the Austrian Empire","the Austro-Hungarian Empire","the Danube","Vienna"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b069","number":69,"start":693,"end":708,"answer":"classical music","options":["classical music","national anthem","melody","composer"],"gloss":"古典音乐","uncertain":true}]},{"number":7,"text":"It is worth attempting to understand why Vienna became such a center of classical music in the first place. Its political influence may have played a role, as it was the capital of the Austro-Hungarian Empire from 1867 and of the Austrian Empire before that. The city’s well-informed and educated audiences may also have contributed to its success, as members of the aristocratic court of the time saw it as their duty to encourage and support musicians.","blanks":[{"id":"the_beautiful_blue_danube__b070","number":70,"start":41,"end":47,"answer":"Vienna","options":["Beethoven","Vienna","The Blue Danube","Mozart"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b071","number":71,"start":72,"end":87,"answer":"classical music","options":["classical music","melody","lyrics","national anthem"],"gloss":"古典音乐","uncertain":true},{"id":"the_beautiful_blue_danube__b072","number":72,"start":181,"end":208,"answer":"the Austro-Hungarian Empire","options":["Vienna New Year’s Concert","the Austro-Hungarian Empire","the Danube","Vienna Men’s Choral Society"],"gloss":"奥匈帝国（1867 年根据奥地利和匈牙利间的协议，在奥地利帝国基础上建立的二元帝国）","uncertain":false},{"id":"the_beautiful_blue_danube__b073","number":73,"start":226,"end":245,"answer":"the Austrian Empire","options":["the Austrian Empire","the Danube","Vienna Men’s Choral Society","Vienna New Year’s Concert"],"gloss":"奥地利帝国（1804—1867 年哈布斯堡家族统治的多民族帝国）","uncertain":false},{"id":"the_beautiful_blue_danube__b074","number":74,"start":270,"end":283,"answer":"well-informed","options":["mediocre","carefree","choral","well-informed"],"gloss":"（对某一问题）非常熟悉的；（在许多问题上）知识渊博的","uncertain":false},{"id":"the_beautiful_blue_danube__b075","number":75,"start":367,"end":379,"answer":"aristocratic","options":["aristocratic","mediocre","atmospheric","tender"],"gloss":"贵族的","uncertain":false}]},{"number":8,"text":"Vienna’s social atmosphere also had a significant effect on the musicians there. The composer Schubert, for example, was part of a group that met in the city’s atmospheric cafés to discuss art and music. Brahms was influenced by the folk music in local coffee houses. In addition, Vienna’s unique setting served as a source of inspiration for its creative people. Surrounded by hills and decorated with parks, the city captivated many artists with its natural charm. The scenery had an emotional influence that further motivated the famous composers to create their masterpieces.","blanks":[{"id":"the_beautiful_blue_danube__b076","number":76,"start":0,"end":6,"answer":"Vienna","options":["the Danube","Mozart","Vienna","Beethoven"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b077","number":77,"start":85,"end":93,"answer":"composer","options":["composer","astronaut","lawyer","gardener"],"gloss":"作曲家","uncertain":false},{"id":"the_beautiful_blue_danube__b078","number":78,"start":94,"end":102,"answer":"Schubert","options":["Schubert","Beethoven","Mozart","Brahms"],"gloss":"舒伯特（Franz Schubert，1797—1828，奥地利作曲家）","uncertain":false},{"id":"the_beautiful_blue_danube__b079","number":79,"start":160,"end":171,"answer":"atmospheric","options":["well-informed","choral","atmospheric","carefree"],"gloss":"有神秘感（美感）的；富有情调的；大气的；大气层的","uncertain":true},{"id":"the_beautiful_blue_danube__b080","number":80,"start":204,"end":210,"answer":"Brahms","options":["Mozart","Brahms","Schubert","Beethoven"],"gloss":"勃拉姆斯（Johannes Brahms，1833—1897，德国作曲家）","uncertain":false},{"id":"the_beautiful_blue_danube__b081","number":81,"start":233,"end":243,"answer":"folk music","options":["folk music","attachment","national anthem","sensation"],"gloss":"民谣；民俗音乐","uncertain":true},{"id":"the_beautiful_blue_danube__b082","number":82,"start":281,"end":287,"answer":"Vienna","options":["Mozart","the Danube","the Austro-Hungarian Empire","Vienna"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b083","number":83,"start":471,"end":478,"answer":"scenery","options":["suburb","scenery","attachment","sensation"],"gloss":"风景；景色","uncertain":false},{"id":"the_beautiful_blue_danube__b084","number":84,"start":540,"end":549,"answer":"composers","options":["astronauts","composers","gardeners","lawyers"],"gloss":"作曲家","uncertain":false},{"id":"the_beautiful_blue_danube__b085","number":85,"start":566,"end":578,"answer":"masterpieces","options":["venues","sensations","masterpieces","chimes"],"gloss":"杰作；名作；佳作；代表作","uncertain":false}]},{"number":9,"text":"Today, visitors to Vienna can enjoy its musical legacy by taking in a concert at one of the numerous music venues both traditional and modern. Every night, musical performances take place at a great many stages across the city, delighting listeners and allowing them to remember the glorious age of classical music. Crowds of tourists are drawn to this center of culture, many of them music lovers. For them, the Danube is an unmissable attraction partly because of its lasting connection with Strauss’s most famous work. It matters not how many other cities the river flows through, nor how far from blue the water actually is. In people’s minds the world over, as the tender melody plays, the Danube becomes forever a river of dreams in Vienna, shining with history and possibility.","blanks":[{"id":"the_beautiful_blue_danube__b086","number":86,"start":19,"end":25,"answer":"Vienna","options":["the Danube","the Austrian Empire","Vienna","the Austro-Hungarian Empire"],"gloss":"维也纳（奥地利首都）","uncertain":false},{"id":"the_beautiful_blue_danube__b087","number":87,"start":58,"end":67,"answer":"taking in","options":["fading away","winning over","rooting in","taking in"],"gloss":"看（电影、戏剧等）","uncertain":true},{"id":"the_beautiful_blue_danube__b088","number":88,"start":107,"end":113,"answer":"venues","options":["venues","lyrics","suburbs","courtyards"],"gloss":"举办地点；举行场所；会场","uncertain":false},{"id":"the_beautiful_blue_danube__b089","number":89,"start":228,"end":238,"answer":"delighting","options":["delighting","commissioning","summarizing","composing"],"gloss":"使愉快；使高兴；高兴；快乐","uncertain":false},{"id":"the_beautiful_blue_danube__b090","number":90,"start":283,"end":291,"answer":"glorious","options":["glorious","choral","mediocre","well-informed"],"gloss":"辉煌的；光荣的；荣耀的","uncertain":false},{"id":"the_beautiful_blue_danube__b091","number":91,"start":299,"end":314,"answer":"classical music","options":["classical music","melody","venue","national anthem"],"gloss":"古典音乐","uncertain":true},{"id":"the_beautiful_blue_danube__b092","number":92,"start":409,"end":419,"answer":"the Danube","options":["the Danube","Austria","the Austro-Hungarian Empire","the Austrian Empire"],"gloss":"多瑙河（欧洲）","uncertain":false},{"id":"the_beautiful_blue_danube__b093","number":93,"start":670,"end":676,"answer":"tender","options":["well-informed","aristocratic","tender","mediocre"],"gloss":"温柔的；温情的；关怀的","uncertain":false},{"id":"the_beautiful_blue_danube__b094","number":94,"start":677,"end":683,"answer":"melody","options":["lyrics","melody","attachment","chime"],"gloss":"歌曲；旋律；音调","uncertain":false},{"id":"the_beautiful_blue_danube__b095","number":95,"start":691,"end":701,"answer":"the Danube","options":["the Danube","the Austro-Hungarian Empire","the Austrian Empire","Austria"],"gloss":"多瑙河（欧洲）","uncertain":false},{"id":"the_beautiful_blue_danube__b096","number":96,"start":739,"end":745,"answer":"Vienna","options":["Beethoven","Vienna","the Austro-Hungarian Empire","Mozart"],"gloss":"维也纳（奥地利首都）","uncertain":false}]}]},{"id":"sailing_the_ocean_of_stars","title":"Sailing the ocean of stars","paragraphs":[{"number":1,"text":"How does water behave in the weightless environment of space? The answer was demonstrated during a live class by the Shenzhou-13 crew members aboard the Tiangong space station. In a buoyancy experiment, Wang Yaping put a table tennis ball in a glass of water. Instead of floating to the surface like on the Earth, the ball remained in the middle of the water. She also created a thin film of water within a metal ring by carefully adding water from a bag. The water-filled ring looked rather like a magnifying glass. Then she placed on the water film a folded paper flower that she and her daughter had made before her space journey. The paper flower magically “blossomed,” spreading out across the water. “The flower reminds me of my daughter,” Wang said to the students, “You are all budding flowers of our country. I hope your dreams can blossom in the vast universe.”","blanks":[{"id":"sailing_the_ocean_of_stars__b001","number":1,"start":29,"end":39,"answer":"weightless","options":["manned","weightless","far-reaching","budding"],"gloss":"（尤指在太空或水中）失重的；没有重量的","uncertain":false},{"id":"sailing_the_ocean_of_stars__b002","number":2,"start":129,"end":133,"answer":"crew","options":["orbit","crew","cause","film"],"gloss":"全体船员；（飞机上的）全体机组人员","uncertain":false},{"id":"sailing_the_ocean_of_stars__b003","number":3,"start":142,"end":148,"answer":"aboard","options":["toward","aboard","beneath","beyond"],"gloss":"在（船、飞机、火车）上；上（船、飞机、火车）","uncertain":false},{"id":"sailing_the_ocean_of_stars__b004","number":4,"start":182,"end":190,"answer":"buoyancy","options":["buoyancy","fringe","scope","constellation"],"gloss":"（液体的）浮力；（物体的）浮性","uncertain":false},{"id":"sailing_the_ocean_of_stars__b005","number":5,"start":384,"end":388,"answer":"film","options":["scope","sample","fringe","film"],"gloss":"薄膜；薄层","uncertain":false},{"id":"sailing_the_ocean_of_stars__b006","number":6,"start":499,"end":515,"answer":"magnifying glass","options":["satellite","spacesuit","rocket","magnifying glass"],"gloss":"放大镜","uncertain":false},{"id":"sailing_the_ocean_of_stars__b007","number":7,"start":546,"end":550,"answer":"film","options":["sample","scope","film","fringe"],"gloss":"薄膜；薄层","uncertain":false},{"id":"sailing_the_ocean_of_stars__b008","number":8,"start":553,"end":559,"answer":"folded","options":["renovated","chopped","detected","folded"],"gloss":"折叠","uncertain":false},{"id":"sailing_the_ocean_of_stars__b009","number":9,"start":651,"end":660,"answer":"magically","options":["magically","merely","anonymously","steeply"],"gloss":"如魔法般地","uncertain":false},{"id":"sailing_the_ocean_of_stars__b010","number":10,"start":786,"end":793,"answer":"budding","options":["budding","weightless","far-reaching","manned"],"gloss":"开始发展的；成长中的","uncertain":false}]},{"number":2,"text":"Actually, our journey to the ocean of stars has its origins in our ancient dreams. Space exploration arose from our desire to know about the universe, which for most of human history was mysterious and far out of reach. For thousands of years, we have looked at the heavens and wondered about the nature of the objects seen in the night sky. This curiosity has inspired myths since time immemorial. For example, in China, wonderful stories about Tiangong (Heavenly Palace), Chang’e (the Chinese goddess of the moon), and Yutu (the rabbit that accompanied the goddess Chang’e) built beautiful scenes in our imaginations, drawing us toward the stars.","blanks":[{"id":"sailing_the_ocean_of_stars__b011","number":11,"start":376,"end":397,"answer":"since time immemorial","options":["at the back of everyone’s mind","the likes of","hustle and bustle","since time immemorial"],"gloss":"由来已久","uncertain":true}]},{"number":3,"text":"In modern times, with the development of rockets and advances in electronics and other technologies, it became possible to explore the unknown, which has helped address some fundamental questions such as: How big is the universe? When did it come into being? What is out there that we cannot see? We now know that the universe is about 90 billion light years across and it is nearly 14 billion years old. It contains hundreds of billions of galaxies, and the Earth is located on the outer fringe of the one known as the Milky Way.","blanks":[{"id":"sailing_the_ocean_of_stars__b012","number":12,"start":41,"end":48,"answer":"rockets","options":["rockets","samples","crews","warnings"],"gloss":"火箭","uncertain":false},{"id":"sailing_the_ocean_of_stars__b013","number":13,"start":135,"end":142,"answer":"unknown","options":["fringe","cause","unknown","scope"],"gloss":"未知的一切；不了解的一切；未经历的一切；不为人知的；未知的；不了解的","uncertain":false},{"id":"sailing_the_ocean_of_stars__b014","number":14,"start":347,"end":358,"answer":"light years","options":["satellites","devices","space probes","light years"],"gloss":"光年","uncertain":false},{"id":"sailing_the_ocean_of_stars__b015","number":15,"start":441,"end":449,"answer":"galaxies","options":["rovers","samples","constellations","galaxies"],"gloss":"星系","uncertain":false},{"id":"sailing_the_ocean_of_stars__b016","number":16,"start":489,"end":495,"answer":"fringe","options":["warning","fringe","sample","scope"],"gloss":"边缘；边界","uncertain":false},{"id":"sailing_the_ocean_of_stars__b017","number":17,"start":516,"end":529,"answer":"the Milky Way","options":["NASA","Voyager","the Milky Way","the Big Dipper"],"gloss":"银河；银河系","uncertain":false}]},{"number":4,"text":"Thanks to space probes, we also learned more about the place where our home planet dwells – the solar system. Launched in 1977, NASA’s Voyager 1 and Voyager 2 have been sending back photos and data about other planets. Mars rovers, including Zhurong, named after the god of fire in Chinese mythology, have taught us about the surface, the weather, and so on, of the Red Planet. Similarly, the lunar samples brought back by China’s Chang’e-5 mission have shed new light on the evolution of the moon.","blanks":[{"id":"sailing_the_ocean_of_stars__b018","number":18,"start":10,"end":22,"answer":"space probes","options":["samples","devices","space probes","rockets"],"gloss":"（不载人）空间探测器","uncertain":false},{"id":"sailing_the_ocean_of_stars__b019","number":19,"start":128,"end":132,"answer":"NASA","options":["the Big Dipper","the Milky Way","BeiDou Navigation Satellite System","NASA"],"gloss":"美国国家航空航天局（National Aeronautics and Space Administration）","uncertain":false},{"id":"sailing_the_ocean_of_stars__b020","number":20,"start":135,"end":142,"answer":"Voyager","options":["BeiDou Navigation Satellite System","the Milky Way","the Big Dipper","Voyager"],"gloss":"“旅行者”号（美国发射的不载人行星探测器）","uncertain":false},{"id":"sailing_the_ocean_of_stars__b021","number":21,"start":149,"end":156,"answer":"Voyager","options":["BeiDou Navigation Satellite System","Voyager","the Big Dipper","the Milky Way"],"gloss":"“旅行者”号（美国发射的不载人行星探测器）","uncertain":false},{"id":"sailing_the_ocean_of_stars__b022","number":22,"start":224,"end":230,"answer":"rovers","options":["samples","rovers","devices","rockets"],"gloss":"（用于其他行星的粗糙地面、有时可从地球遥控的）车，探测器；流浪者；漫游者","uncertain":false},{"id":"sailing_the_ocean_of_stars__b023","number":23,"start":399,"end":406,"answer":"samples","options":["samples","rovers","devices","satellites"],"gloss":"样本；样品；货样","uncertain":false}]},{"number":5,"text":"Besides the marvelous findings of the machines we have launched, a new chapter of space exploration opened as humans were sent into space. When manned spacecraft overcame the Earth’s gravity, they expanded the scope of human activities from land, ocean, and the atmosphere to space. Chinese astronauts, also known as taikonauts, have devoted themselves to developing the space industry and made their mark in the history of space exploration. Yang Liwei went into space with China’s first manned spacecraft, Shenzhou-5. Zhai Zhigang, who went to space with Shenzhou-7, is the first Chinese astronaut to walk in space. The Shenzhou-13 crew members worked and lived on the Tiangong space station for six months, gaining valuable experience of long-term space travel.","blanks":[{"id":"sailing_the_ocean_of_stars__b024","number":24,"start":144,"end":150,"answer":"manned","options":["budding","manned","weightless","far-reaching"],"gloss":"（机器、车辆、地方或活动）有人控制的，需人操纵的","uncertain":false},{"id":"sailing_the_ocean_of_stars__b025","number":25,"start":151,"end":161,"answer":"spacecraft","options":["satellites","rovers","spacecraft","rockets"],"gloss":"航天器；宇宙飞船","uncertain":false},{"id":"sailing_the_ocean_of_stars__b026","number":26,"start":183,"end":190,"answer":"gravity","options":["cause","gravity","warning","fringe"],"gloss":"重力","uncertain":false},{"id":"sailing_the_ocean_of_stars__b027","number":27,"start":210,"end":215,"answer":"scope","options":["cause","scope","warning","sample"],"gloss":"（学科、活动、书籍等的）范围","uncertain":false},{"id":"sailing_the_ocean_of_stars__b028","number":28,"start":291,"end":301,"answer":"astronauts","options":["lawyers","gardeners","astronauts","firefighters"],"gloss":"宇航员；太空人","uncertain":false},{"id":"sailing_the_ocean_of_stars__b029","number":29,"start":317,"end":327,"answer":"taikonauts","options":["firefighters","gardeners","lawyers","taikonauts"],"gloss":"（中国的）航天员，宇航员","uncertain":false},{"id":"sailing_the_ocean_of_stars__b030","number":30,"start":390,"end":405,"answer":"made their mark","options":["won over","set off","made their mark","reached out"],"gloss":"赢得公认；彰显名声","uncertain":true},{"id":"sailing_the_ocean_of_stars__b031","number":31,"start":489,"end":495,"answer":"manned","options":["weightless","manned","far-reaching","budding"],"gloss":"（机器、车辆、地方或活动）有人控制的，需人操纵的","uncertain":false},{"id":"sailing_the_ocean_of_stars__b032","number":32,"start":496,"end":506,"answer":"spacecraft","options":["rocket","rover","satellite","spacecraft"],"gloss":"航天器；宇宙飞船","uncertain":false},{"id":"sailing_the_ocean_of_stars__b033","number":33,"start":590,"end":599,"answer":"astronaut","options":["gardener","astronaut","firefighter","lawyer"],"gloss":"宇航员；太空人","uncertain":false},{"id":"sailing_the_ocean_of_stars__b034","number":34,"start":634,"end":638,"answer":"crew","options":["orbit","film","crew","cause"],"gloss":"全体船员；（飞机上的）全体机组人员","uncertain":false}]},{"number":6,"text":"Space exploration is not just about things far away from the Earth; it has also brought far-reaching benefits to our everyday lives. The new technologies generated in space exploration have greatly promoted the development of other fields. Take artificial satellites operating in the Earth’s orbit as an example. They are used for communications, navigation, and Earth observations which give us more detailed storm warnings and cosmic weather forecasts. China independently built and operates the BeiDou Navigation Satellite System, named after the Chinese term for the Big Dipper constellation. It has been widely used in various fields, serving important national infrastructure needs, and has brought about remarkable economic and social benefits.","blanks":[{"id":"sailing_the_ocean_of_stars__b035","number":35,"start":88,"end":100,"answer":"far-reaching","options":["manned","budding","weightless","far-reaching"],"gloss":"影响深远的","uncertain":false},{"id":"sailing_the_ocean_of_stars__b036","number":36,"start":256,"end":266,"answer":"satellites","options":["rovers","satellites","crews","films"],"gloss":"人造卫星","uncertain":false},{"id":"sailing_the_ocean_of_stars__b037","number":37,"start":292,"end":297,"answer":"orbit","options":["orbit","scope","warning","fringe"],"gloss":"轨道","uncertain":false},{"id":"sailing_the_ocean_of_stars__b038","number":38,"start":416,"end":424,"answer":"warnings","options":["devices","samples","warnings","orbits"],"gloss":"警告；警示告诫","uncertain":false},{"id":"sailing_the_ocean_of_stars__b039","number":39,"start":429,"end":435,"answer":"cosmic","options":["budding","manned","weightless","cosmic"],"gloss":"宇宙的","uncertain":false},{"id":"sailing_the_ocean_of_stars__b040","number":40,"start":498,"end":532,"answer":"BeiDou Navigation Satellite System","options":["Voyager","NASA","the Milky Way","BeiDou Navigation Satellite System"],"gloss":"北斗卫星导航系统","uncertain":false},{"id":"sailing_the_ocean_of_stars__b041","number":41,"start":567,"end":581,"answer":"the Big Dipper","options":["Voyager","NASA","the Big Dipper","the Milky Way"],"gloss":"北斗星","uncertain":false},{"id":"sailing_the_ocean_of_stars__b042","number":42,"start":582,"end":595,"answer":"constellation","options":["orbit","device","galaxy","constellation"],"gloss":"星座","uncertain":false}]},{"number":7,"text":"Likewise, a very long list of devices originally developed for space programs have found practical applications back on the Earth, and have profoundly changed our daily lives. Technologies developed in the 1960s to monitor astronauts’ vital signs have found their way into every hospital. NASA has helped explore ways of using spacesuit technology to improve firefighter protection. Based on the robotic arms used in space missions, Chinese scientists developed a dog-like security robot. Once it detects a dangerous situation, such as a fire, it will raise the alarm and report to a control system.","blanks":[{"id":"sailing_the_ocean_of_stars__b043","number":43,"start":30,"end":37,"answer":"devices","options":["samples","warnings","astronauts","devices"],"gloss":"设备；仪器；装置","uncertain":false},{"id":"sailing_the_ocean_of_stars__b044","number":44,"start":223,"end":233,"answer":"astronauts","options":["gardeners","lawyers","firefighters","astronauts"],"gloss":"宇航员；太空人","uncertain":false},{"id":"sailing_the_ocean_of_stars__b045","number":45,"start":289,"end":293,"answer":"NASA","options":["the Milky Way","NASA","the Big Dipper","BeiDou Navigation Satellite System"],"gloss":"美国国家航空航天局（National Aeronautics and Space Administration）","uncertain":false},{"id":"sailing_the_ocean_of_stars__b046","number":46,"start":327,"end":336,"answer":"spacesuit","options":["spacesuit","collaboration","constellation","buoyancy"],"gloss":"航天服；宇航服","uncertain":false},{"id":"sailing_the_ocean_of_stars__b047","number":47,"start":359,"end":370,"answer":"firefighter","options":["device","sample","firefighter","rocket"],"gloss":"消防队员","uncertain":false},{"id":"sailing_the_ocean_of_stars__b048","number":48,"start":497,"end":504,"answer":"detects","options":["consults","folds","detects","cements"],"gloss":"发现，察觉（尤指不易觉察到的事物）","uncertain":false}]},{"number":8,"text":"With its infinite possibilities, space exploration is a cause which will enrich and strengthen humanity’s future. China is playing an increasingly important role in this endeavor. Committed to the peaceful use of space, China welcomes international collaboration in research programs at the Tiangong space station. Without doubt, the vast ocean of stars will remain a source of information and inspiration in our pursuit of better lives and a more flourishing world.","blanks":[{"id":"sailing_the_ocean_of_stars__b049","number":49,"start":9,"end":17,"answer":"infinite","options":["manned","budding","infinite","weightless"],"gloss":"巨大的；极大的；无限的","uncertain":false},{"id":"sailing_the_ocean_of_stars__b050","number":50,"start":56,"end":61,"answer":"cause","options":["scope","warning","device","cause"],"gloss":"事业；理想；目标","uncertain":false},{"id":"sailing_the_ocean_of_stars__b051","number":51,"start":249,"end":262,"answer":"collaboration","options":["spacecraft","satellite","samples","collaboration"],"gloss":"合作；协作","uncertain":false}]}]}]
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const passages = JSON.parse(document.getElementById('cloze-data').textContent);
+  for (const passage of passages) {
+    passage.blanks = passage.paragraphs.flatMap(paragraph => paragraph.blanks);
+  }
+  const passageById = new Map(passages.map(passage => [passage.id, passage]));
+  const STORAGE_KEY = 'english-review.v1.cloze';
+  const MODE_KEY = 'english-review.v1.mode';
+  const nav = document.querySelector('.mode-nav');
+  const wordApp = document.getElementById('app');
+  const clozeApp = document.getElementById('cloze');
+  const dialog = document.getElementById('cloze-dialog');
+  const dialogBody = document.getElementById('cloze-dialog-body');
+  const saved = loadJSON(STORAGE_KEY, {});
+  const progress = Object.create(null);
+
+  for (const passage of passages) {
+    const choices = saved?.answers?.[passage.id];
+    progress[passage.id] = Object.fromEntries(passage.blanks
+      .filter(blank => blank.options.includes(choices?.[blank.id]))
+      .map(blank => [blank.id, choices[blank.id]]));
+  }
+  let activePassage = passageById.get(saved?.active) ?? null;
+  let activeBlank = null;
+
+  function saveProgress() {
+    saveJSON(STORAGE_KEY, { active: activePassage?.id ?? null, answers: progress });
+  }
+
+  function counts(passage) {
+    const answers = progress[passage.id];
+    return {
+      answered: Object.keys(answers).length,
+      correct: passage.blanks.filter(blank => answers[blank.id] === blank.answer).length,
+      total: passage.blanks.length
+    };
+  }
+
+  function renderPicker() {
+    return '<header class="cloze-picker"><h2>选择课文</h2>'
+      + '<p class="tagline">点击正文里的空格，从 4 个选项中选出原词。</p></header>'
+      + '<div class="range-list">' + passages.map(passage => {
+        const { answered, correct, total } = counts(passage);
+        const status = (answered === total ? '已完成 · ' : '已答 ') + answered + '/' + total
+          + (answered ? ' · 答对 ' + correct : '');
+        return '<button class="range" data-passage="' + esc(passage.id) + '">'
+          + '<span class="range-main"><span class="r-title" lang="en">' + esc(passage.title) + '</span>'
+          + '<span class="r-sub">' + total + ' 空 · ' + status + '</span></span>'
+          + '<span class="arrow" aria-hidden="true">→</span></button>';
+      }).join('') + '</div>';
+  }
+
+  function blankButton(blank) {
+    const pick = progress[activePassage.id][blank.id];
+    const status = pick === undefined ? '' : pick === blank.answer ? 'correct' : 'wrong';
+    const label = status ? (status === 'correct' ? '答对' : '答错') + '，正确答案 ' + blank.answer : '未作答';
+    return '<button class="blank ' + status + '" type="button" data-blank="' + esc(blank.id)
+      + '" aria-haspopup="dialog" aria-label="第 ' + blank.number + ' 空，' + esc(label) + '">'
+      + (status ? '<span class="blank-mark" aria-hidden="true">' + (status === 'correct' ? '✓' : '×')
+        + '</span><span lang="en">' + esc(blank.answer) + '</span>'
+        : '<span class="blank-index" aria-hidden="true">' + blank.number + '</span> ___')
+      + '</button>';
+  }
+
+  function renderParagraph(paragraph) {
+    let cursor = 0;
+    let html = '<p lang="en"><span class="para-no" aria-hidden="true">' + esc(paragraph.number) + '</span>';
+    for (const blank of paragraph.blanks) {
+      html += esc(paragraph.text.slice(cursor, blank.start)) + blankButton(blank);
+      cursor = blank.end;
+    }
+    return html + esc(paragraph.text.slice(cursor)) + '</p>';
+  }
+
+  function renderSummary({ answered, correct, total }) {
+    const answers = progress[activePassage.id];
+    const wrong = activePassage.blanks.filter(blank => answers[blank.id] !== undefined && answers[blank.id] !== blank.answer);
+    const complete = answered === total;
+    return '<section class="card cloze-summary" id="cloze-summary" tabindex="-1">'
+      + '<p role="status"><b>' + (complete ? '本篇完成' : '本篇进度') + '</b> · 已答 ' + answered + '/' + total
+      + ' · 得分 ' + correct + '/' + total + ' · 正确率 ' + accuracyStr(answered, correct) + '</p>'
+      + (wrong.length ? '<details><summary>查看本篇错题（' + wrong.length + ' 空）</summary>'
+        + '<ul class="cloze-review">' + wrong.map(blank =>
+          '<li><button class="text-btn" data-blank="' + esc(blank.id) + '" aria-haspopup="dialog">第 '
+          + blank.number + ' 空 · <span lang="en">' + esc(blank.answer) + '</span></button></li>').join('')
+        + '</ul></details>' : '') + '</section>';
+  }
+
+  function renderPassage(passage) {
+    const tally = counts(passage);
+    return '<header class="cloze-header"><div class="quiz-top">'
+      + '<button class="ghost" data-cloze="picker">← 课文列表</button>'
+      + '<button class="ghost" data-cloze="reset"' + (tally.answered ? '' : ' disabled') + '>重做本篇</button>'
+      + '</div><h2 lang="en">' + esc(passage.title) + '</h2></header>'
+      + renderSummary(tally)
+      + '<article class="card passage-text" aria-label="课文正文">' + passage.paragraphs.map(renderParagraph).join('') + '</article>';
+  }
+
+  function render() {
+    clozeApp.innerHTML = activePassage ? renderPassage(activePassage) : renderPicker();
+  }
+
+  function changePassage(passage) {
+    activePassage = passage;
+    saveProgress();
+    render();
+    scrollTop();
+    const heading = clozeApp.querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+
+  function setMode(mode, persist) {
+    const cloze = mode === 'cloze';
+    wordApp.hidden = cloze;
+    clozeApp.hidden = !cloze;
+    for (const button of nav.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === (cloze ? 'cloze' : 'words')));
+    }
+    if (persist) {
+      saveJSON(MODE_KEY, cloze ? 'cloze' : 'words');
+      scrollTop();
+    }
+  }
+
+  function contextFor(blank) {
+    const paragraph = activePassage.paragraphs.find(item => item.blanks.includes(blank));
+    const mask = (from, to) => {
+      let text = paragraph.text.slice(from, to);
+      const nearby = paragraph.blanks.filter(item => item.start < to && item.end > from).reverse();
+      for (const item of nearby) {
+        text = text.slice(0, Math.max(0, item.start - from)) + '___' + text.slice(item.end - from);
+      }
+      return text;
+    };
+    const from = Math.max(0, blank.start - 68);
+    const to = Math.min(paragraph.text.length, blank.end + 68);
+    return (from ? '…' : '') + esc(mask(from, blank.start)) + '<mark>____</mark>'
+      + esc(mask(blank.end, to)) + (to < paragraph.text.length ? '…' : '');
+  }
+
+  function nextBlank(blank) {
+    const items = activePassage.blanks;
+    const answers = progress[activePassage.id];
+    return items.slice(blank.number).find(item => answers[item.id] === undefined)
+      ?? items.find(item => answers[item.id] === undefined);
+  }
+
+  function renderDialog() {
+    const blank = activeBlank;
+    const pick = progress[activePassage.id][blank.id];
+    const answered = pick !== undefined;
+    const right = pick === blank.answer;
+    const next = answered ? nextBlank(blank) : null;
+    const options = blank.options.map((option, i) => {
+      const status = !answered ? '' : option === blank.answer ? 'correct' : option === pick ? 'wrong' : 'dim';
+      return '<button type="button" class="opt ' + status + '" data-pick="' + i + '"' + (answered ? ' disabled' : '') + '>'
+        + '<span class="key" aria-hidden="true">' + (i + 1) + '</span><span class="opt-text" lang="en">'
+        + esc(option) + '</span>' + (status === 'correct' ? '<span class="mark">✓</span>'
+          : status === 'wrong' ? '<span class="mark">×</span>' : '') + '</button>';
+    }).join('');
+    dialogBody.innerHTML = '<p class="cloze-context" lang="en">' + contextFor(blank) + '</p>'
+      + '<div class="options" role="group" aria-label="四个选项">' + options + '</div>'
+      + (answered ? '<div id="cloze-feedback" role="status" class="feedback ' + (right ? 'ok' : 'bad') + '"><b>'
+        + (right ? '答对了' : '答错了') + ' · 正确答案 <span lang="en">' + esc(blank.answer) + '</span></b>'
+        + '<span>' + esc(blank.gloss) + '</span>'
+        + (blank.uncertain ? '<span class="ocr-note">本词条 OCR 待核，作答按课文原文判定。</span>' : '')
+        + '</div>'
+        + '<button class="next-btn" aria-describedby="cloze-feedback" data-dialog="' + (next ? 'next' : 'summary') + '">'
+        + (next ? '下一空（第 ' + next.number + ' 空）' : '查看本篇成绩') + '</button>' : '');
+    document.getElementById('cloze-dialog-title').textContent = '第 ' + blank.number + ' 空';
+  }
+
+  function openBlank(blank) {
+    activeBlank = blank;
+    renderDialog();
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector('.opt:not(:disabled), .next-btn')?.focus({ preventScroll: true });
+  }
+
+  nav.addEventListener('click', event => {
+    const button = event.target.closest('[data-mode]');
+    if (button) setMode(button.dataset.mode, true);
+  });
+
+  clozeApp.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.passage) changePassage(passageById.get(button.dataset.passage));
+    else if (button.dataset.cloze === 'picker') changePassage(null);
+    else if (button.dataset.cloze === 'reset' && askConfirm('清空本篇的作答记录并从头开始？')) {
+      progress[activePassage.id] = {};
+      changePassage(activePassage);
+    } else if (button.dataset.blank) {
+      openBlank(activePassage.blanks.find(blank => blank.id === button.dataset.blank));
+    }
+  });
+
+  dialog.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.pick !== undefined) {
+      if (progress[activePassage.id][activeBlank.id] !== undefined) return;
+      progress[activePassage.id][activeBlank.id] = activeBlank.options[Number(button.dataset.pick)];
+      saveProgress();
+      render();
+      renderDialog();
+      dialog.querySelector('.next-btn').focus({ preventScroll: true });
+    } else if (button.dataset.dialog === 'next') {
+      openBlank(nextBlank(activeBlank));
+    } else if (button.dataset.dialog === 'summary') {
+      dialog.close('summary');
+    } else if (button.dataset.dialog === 'close') {
+      dialog.close();
+    }
+  });
+
+  dialog.addEventListener('keydown', event => {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || !/^[1-4]$/.test(event.key)) return;
+    const option = dialog.querySelector('[data-pick="' + (Number(event.key) - 1) + '"]:not(:disabled)');
+    if (option) {
+      event.preventDefault();
+      option.click();
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    const target = dialog.returnValue === 'summary'
+      ? document.getElementById('cloze-summary')
+      : Array.from(clozeApp.querySelectorAll('.blank')).find(button => button.dataset.blank === activeBlank?.id);
+    dialog.returnValue = '';
+    target?.focus();
+  });
+
+  render();
+  setMode(loadJSON(MODE_KEY, 'words'), false);
+})();
+</script>
+</body>
+</html>
