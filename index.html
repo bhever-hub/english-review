@@ -232,6 +232,19 @@ details.card[open] > summary::after { content: '－'; }
 #listening button:disabled{cursor:default;opacity:1}
 #listening h2{font-size:1.1rem;margin:14px 0 8px}
 #listening progress{width:100%;accent-color:#111}
+#listening .study-switch,#listening .study-units{display:grid;gap:8px;margin:12px 0}
+#listening .study-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+#listening .study-switch button[aria-pressed="true"]{background:#111;color:#fff;font-weight:bold}
+#listening .study-units{grid-template-columns:repeat(auto-fit,minmax(60px,1fr))}
+#listening .study-unit h2,#listening .study-unit h3{margin:0 0 12px}
+#listening .study-unit h2{scroll-margin-top:12px}
+#listening .study-question+.study-question{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+#listening .study-question h4{margin:0 0 8px}
+#listening .study-options{list-style:none;margin:0;padding:0}
+#listening .study-option{display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0;line-height:1.5}
+#listening .study-option.good{border-color:#187340}
+#listening .study-option span{min-width:0;overflow-wrap:anywhere}
+#listening .answer-label{flex:none;background:#187340;color:white;border-radius:6px;padding:1px 6px;font-size:.85rem;white-space:nowrap}
 </style></head>
 <body>
 <div class="wrap">
@@ -1161,6 +1174,7 @@ const questions=[{"unit": 1, "section": "Passage 1", "number": 1, "options": ["H
 const root=document.getElementById('listening'), key='english-review.v1.listening';
 const ids=questions.map((_,i)=>i);
 let state={wrong:[],round:null,home:true},warn='';
+let studyMode=false;
 try {
   const saved=JSON.parse(localStorage.getItem(key));
   const valid=a=>Array.isArray(a)&&a.every(i=>ids.includes(i));
@@ -1174,6 +1188,35 @@ try {
 } catch {warn='无法读取本机记录'}
 function button(action,label,style=''){
   return '<button type="button" data-do="'+action+'" class="'+style+'">'+label+'</button>';
+}
+function modePicker(){
+  return '<div class="study-switch" role="group" aria-label="听力学习模式">'+
+    '<button type="button" data-do="self-test-mode" aria-pressed="'+!studyMode+'">自测</button>'+
+    '<button type="button" data-do="study-mode" aria-pressed="'+studyMode+'">看答案背诵</button></div>';
+}
+function studyGuide(){
+  let html='<nav class="study-units" aria-label="跳转到听力单元">';
+  for(let unit=1;unit<=4;unit++)html+=button('study-unit-'+unit,'Unit '+unit);
+  html+='</nav>';
+  for(let unit=1;unit<=4;unit++){
+    const group=questions.filter(q=>q.unit===unit);
+    html+='<section class="study-unit"><h2 id="study-unit-'+unit+'" tabindex="-1">Unit '+unit+'</h2>';
+    for(const section of new Set(group.map(q=>q.section))){
+      html+='<section class="card"><h3>'+section+'</h3>';
+      for(const q of group.filter(q=>q.section===section)){
+        html+='<div class="study-question"><h4>第 '+q.number+' 题</h4><ul class="study-options">';
+        q.options.forEach((text,i)=>{
+          const letter='ABCD'[i], correct=letter===q.answer;
+          html+='<li class="study-option'+(correct?' good':'')+'"><b>'+letter+'</b><span>'+text+'</span>'+
+            (correct?'<strong class="answer-label">答案</strong>':'')+'</li>';
+        });
+        html+='</ul></div>';
+      }
+      html+='</section>';
+    }
+    html+='</section>';
+  }
+  return html;
 }
 function menu(){
   const r=state.round;
@@ -1205,12 +1248,27 @@ function quiz(r){
   return html+'</section>';
 }
 function draw(){
-  root.innerHTML=warn+(state.home?menu():quiz(state.round));
-  if(!state.home&&state.round.pick)root.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+  root.innerHTML=modePicker()+(studyMode?studyGuide():warn+(state.home?menu():quiz(state.round)));
+  if(!studyMode&&!state.home&&state.round.pick)root.querySelectorAll('.choice').forEach(b=>b.disabled=true);
 }
 root.addEventListener('click',e=>{
   const a=e.target.closest('button')?.dataset.do;
   if(!a)return;
+  if(a==='study-mode'||a==='self-test-mode'){
+    const nextMode=a==='study-mode';
+    if(studyMode===nextMode)return;
+    studyMode=nextMode;
+    draw();
+    root.querySelector('[aria-pressed="true"]').focus();
+    window.scrollTo(0,0);
+    return;
+  }
+  if(studyMode){
+    const heading=document.getElementById(a);
+    heading?.focus({preventScroll:true});
+    heading?.scrollIntoView({block:'start'});
+    return;
+  }
   const r=state.round;
   if(a==='home')state.home=true;
   else if(a==='resume')state.home=false;
