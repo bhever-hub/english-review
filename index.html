@@ -220,7 +220,10 @@ details.card[open] > summary::after { content: '－'; }
 }
 </style>
 <style>
-.mode-nav{grid-template-columns:repeat(3,1fr)}
+html{scroll-padding-top:64px}
+.site-header{margin-bottom:0}
+.mode-nav{grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;top:0;z-index:2;margin-bottom:16px}
+.cloze-switch{margin:12px 0 0;justify-content:flex-start}
 #listening button{font:inherit;border:1px solid var(--line);border-radius:10px;background:white;color:#111;cursor:pointer;padding:11px;min-height:46px}
 #listening button:enabled:hover{box-shadow:inset 0 0 0 1px #111}
 #listening .dark{background:#111;color:white;font-weight:bold}
@@ -233,11 +236,11 @@ details.card[open] > summary::after { content: '－'; }
 #listening h2{font-size:1.1rem;margin:14px 0 8px}
 #listening progress{width:100%;accent-color:#111}
 #listening .study-switch,#listening .study-units{display:grid;gap:8px;margin:12px 0}
-#listening .study-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+#listening .study-switch{grid-template-columns:repeat(2,minmax(0,1fr));position:sticky;top:56px;z-index:1;background:var(--bg)}
 #listening .study-switch button[aria-pressed="true"]{background:#111;color:#fff;font-weight:bold}
 #listening .study-units{grid-template-columns:repeat(auto-fit,minmax(60px,1fr))}
 #listening .study-unit h2,#listening .study-unit h3{margin:0 0 12px}
-#listening .study-unit h2{scroll-margin-top:12px}
+#listening .study-unit h2,#listening .study-question{scroll-margin-top:52px}
 #listening .study-question+.study-question{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
 #listening .study-question h4{margin:0 0 8px}
 #listening .study-options{list-style:none;margin:0;padding:0}
@@ -250,12 +253,12 @@ details.card[open] > summary::after { content: '－'; }
 <div class="wrap">
   <header class="site-header">
     <div class="brand-row"><span class="logo" aria-hidden="true">英</span><h1 class="brand">英语复习</h1></div>
-    <nav class="mode-nav" aria-label="练习模式">
-      <button type="button" data-mode="words" aria-controls="app" aria-pressed="true">单词翻译</button>
-      <button type="button" data-mode="cloze" aria-controls="cloze" aria-pressed="false">完形填空</button>
-      <button type="button" data-mode="listening" aria-controls="listening" aria-pressed="false">听力背题</button>
-    </nav>
   </header>
+  <nav class="mode-nav" aria-label="练习模式">
+    <button type="button" data-mode="words" aria-controls="app" aria-pressed="true">单词翻译</button>
+    <button type="button" data-mode="cloze" aria-controls="cloze" aria-pressed="false">完形填空</button>
+    <button type="button" data-mode="listening" aria-controls="listening" aria-pressed="false">听力背题</button>
+  </nav>
   <div id="app"></div>
   <main id="cloze" hidden></main>
   <main id="listening" hidden></main>
@@ -266,6 +269,10 @@ details.card[open] > summary::after { content: '－'; }
     <button type="button" class="ghost" data-dialog="close">关闭</button>
   </header>
   <div id="cloze-dialog-body"></div>
+  <div class="quiz-top cloze-switch" role="group" aria-label="切换练习模式">
+    <button type="button" class="ghost" data-cloze-mode="words">单词翻译</button>
+    <button type="button" class="ghost" data-cloze-mode="listening">听力背题</button>
+  </div>
 </dialog>
 <noscript>请启用 JavaScript 后开始练习。</noscript>
 <script id="app-script">
@@ -951,10 +958,14 @@ if (hasDoc) boot();
       .map(blank => [blank.id, choices[blank.id]]));
   }
   let activePassage = passageById.get(saved?.active) ?? null;
-  let activeBlank = null;
+  let activeBlank = activePassage?.blanks.find(blank => blank.id === saved?.blank) ?? null;
+  let resumeDialog = Boolean(activeBlank && saved?.open === true);
 
   function saveProgress() {
-    saveJSON(STORAGE_KEY, { active: activePassage?.id ?? null, answers: progress });
+    saveJSON(STORAGE_KEY, {
+      active: activePassage?.id ?? null, answers: progress,
+      blank: activeBlank?.id ?? null, open: resumeDialog
+    });
   }
 
   function counts(passage) {
@@ -1032,6 +1043,8 @@ if (hasDoc) boot();
 
   function changePassage(passage) {
     activePassage = passage;
+    activeBlank = null;
+    resumeDialog = false;
     saveProgress();
     render();
     scrollTop();
@@ -1042,8 +1055,13 @@ if (hasDoc) boot();
 
   function setMode(mode, persist) {
     const cloze = mode === 'cloze';
+    if (!cloze && dialog.open) dialog.close();
     if (!['words','cloze','listening'].includes(mode)) mode = 'words';
-    document.getElementById('listening').hidden = mode !== 'listening';
+    const listening = document.getElementById('listening');
+    if (persist && !listening.hidden && mode !== 'listening') {
+      listening.dispatchEvent(new Event('listening-leave'));
+    }
+    listening.hidden = mode !== 'listening';
     wordApp.hidden = mode !== 'words';
     clozeApp.hidden = !cloze;
     for (const button of nav.querySelectorAll('button')) {
@@ -1051,7 +1069,12 @@ if (hasDoc) boot();
     }
     if (persist) {
       saveJSON(MODE_KEY, mode);
-      scrollTop();
+    }
+    scrollTop();
+    if (mode === 'listening') listening.dispatchEvent(new Event('listening-enter'));
+    if (cloze && activeBlank) {
+      activeBlankButton()?.scrollIntoView({block: 'center'});
+      if (resumeDialog) openBlank(activeBlank);
     }
   }
 
@@ -1105,6 +1128,8 @@ if (hasDoc) boot();
 
   function openBlank(blank) {
     activeBlank = blank;
+    resumeDialog = true;
+    saveProgress();
     renderDialog();
     if (!dialog.open) dialog.showModal();
     dialog.querySelector('.opt:not(:disabled), .next-btn')?.focus({ preventScroll: true });
@@ -1131,7 +1156,10 @@ if (hasDoc) boot();
   dialog.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.dataset.pick !== undefined) {
+    if (button.dataset.clozeMode) {
+      setMode(button.dataset.clozeMode, true);
+      nav.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
+    } else if (button.dataset.pick !== undefined) {
       if (progress[activePassage.id][activeBlank.id] !== undefined) return;
       progress[activePassage.id][activeBlank.id] = activeBlank.options[Number(button.dataset.pick)];
       saveProgress();
@@ -1141,9 +1169,9 @@ if (hasDoc) boot();
     } else if (button.dataset.dialog === 'next') {
       openBlank(nextBlank(activeBlank));
     } else if (button.dataset.dialog === 'summary') {
-      dialog.close('summary');
+      closeBlank(true);
     } else if (button.dataset.dialog === 'close') {
-      dialog.close();
+      closeBlank(false);
     }
   });
 
@@ -1156,15 +1184,26 @@ if (hasDoc) boot();
     }
   });
 
-  dialog.addEventListener('close', () => {
-    const target = dialog.returnValue === 'summary'
-      ? document.getElementById('cloze-summary')
-      : Array.from(clozeApp.querySelectorAll('.blank')).find(button => button.dataset.blank === activeBlank?.id);
-    dialog.returnValue = '';
+  function activeBlankButton() {
+    return Array.from(clozeApp.querySelectorAll('.blank')).find(button => button.dataset.blank === activeBlank?.id);
+  }
+
+  function closeBlank(summary) {
+    const target = summary ? document.getElementById('cloze-summary') : activeBlankButton();
+    if (summary) activeBlank = null;
+    resumeDialog = false;
+    saveProgress();
+    dialog.close();
     target?.focus();
+  }
+
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeBlank(false);
   });
 
   render();
+  history.scrollRestoration = 'manual';
   setMode(loadJSON(MODE_KEY, 'words'), false);
 })();
 </script>
@@ -1174,7 +1213,16 @@ const questions=[{"unit": 1, "section": "Passage 1", "number": 1, "options": ["H
 const root=document.getElementById('listening'), key='english-review.v1.listening';
 const ids=questions.map((_,i)=>i);
 let state={wrong:[],round:null,home:true},warn='';
-let studyMode=false;
+const anchorKey='english-review.v1.listening-study';
+const anchorId=q=>'study-question-'+q.unit+'-'+encodeURIComponent(q.section)+'-'+q.number;
+const anchorIds=new Set(questions.map(anchorId));
+let studyMode=false, anchor='', unit=null, lastScroll=0;
+try {
+  const study=JSON.parse(localStorage.getItem(anchorKey));
+  studyMode=study?.mode==='study';
+  unit=[1,2,3,4].includes(study?.unit)?study.unit:null;
+  anchor=anchorIds.has(study?.anchor)?study.anchor:'';
+} catch {warn='无法读取本机记录'}
 try {
   const saved=JSON.parse(localStorage.getItem(key));
   const valid=a=>Array.isArray(a)&&a.every(i=>ids.includes(i));
@@ -1182,7 +1230,7 @@ try {
     state.wrong=saved.wrong;
     const r=saved.round;
     if(r && valid(r.queue)&&r.queue.length&&Number.isInteger(r.at)&&r.at>=0&&r.at<=r.queue.length&&['','A','B','C','D'].includes(r.pick)){
-      state.round=r;state.home=saved.home;
+      state.round=r;state.home=saved.home!==false;
     }
   }
 } catch {warn='无法读取本机记录'}
@@ -1204,7 +1252,7 @@ function studyGuide(){
     for(const section of new Set(group.map(q=>q.section))){
       html+='<section class="card"><h3>'+section+'</h3>';
       for(const q of group.filter(q=>q.section===section)){
-        html+='<div class="study-question"><h4>第 '+q.number+' 题</h4><ul class="study-options">';
+        html+='<div class="study-question" id="'+anchorId(q)+'" data-unit="'+unit+'"><h4>第 '+q.number+' 题</h4><ul class="study-options">';
         q.options.forEach((text,i)=>{
           const letter='ABCD'[i], correct=letter===q.answer;
           html+='<li class="study-option'+(correct?' good':'')+'"><b>'+letter+'</b><span>'+text+'</span>'+
@@ -1248,25 +1296,63 @@ function quiz(r){
   return html+'</section>';
 }
 function draw(){
-  root.innerHTML=modePicker()+(studyMode?studyGuide():warn+(state.home?menu():quiz(state.round)));
+  root.innerHTML=modePicker()+(warn?'<p role="status">'+warn+'</p>':'')+
+    (studyMode?studyGuide():state.home?menu():quiz(state.round));
   if(!studyMode&&!state.home&&state.round.pick)root.querySelectorAll('.choice').forEach(b=>b.disabled=true);
 }
+function saveStudy(){
+  try{localStorage.setItem(anchorKey,JSON.stringify({mode:studyMode?'study':'quiz',unit,anchor}))}
+  catch{warn='本机存储不可用，刷新后进度会丢失'}
+}
+function captureAnchor(){
+  if(!studyMode||root.hidden||window.scrollY===lastScroll)return;
+  lastScroll=window.scrollY;
+  const cards=root.querySelectorAll('.study-question');
+  const line=root.querySelector('.study-switch').getBoundingClientRect().bottom+14;
+  let card;
+  if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-1)card=cards[cards.length-1];
+  else for(const item of cards){
+    const bounds=item.getBoundingClientRect();
+    if(bounds.top>=innerHeight)break;
+    if(bounds.bottom>line){card=item;break}
+  }
+  if(!card||card.id===anchor)return;
+  anchor=card.id;
+  unit=Number(card.dataset.unit);
+  saveStudy();
+}
+function restoreAnchor(){
+  const target=document.getElementById(anchor||'study-unit-'+unit);
+  if(studyMode&&target)target.scrollIntoView({block:'start'});
+  else window.scrollTo(0,0);
+  lastScroll=window.scrollY;
+}
+window.addEventListener('scroll',captureAnchor,{passive:true});
+window.addEventListener('pagehide',captureAnchor);
+root.addEventListener('listening-leave',captureAnchor);
+root.addEventListener('listening-enter',restoreAnchor);
 root.addEventListener('click',e=>{
   const a=e.target.closest('button')?.dataset.do;
   if(!a)return;
   if(a==='study-mode'||a==='self-test-mode'){
     const nextMode=a==='study-mode';
     if(studyMode===nextMode)return;
+    captureAnchor();
     studyMode=nextMode;
+    saveStudy();
     draw();
-    root.querySelector('[aria-pressed="true"]').focus();
-    window.scrollTo(0,0);
+    root.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    restoreAnchor();
     return;
   }
   if(studyMode){
     const heading=document.getElementById(a);
-    heading?.focus({preventScroll:true});
-    heading?.scrollIntoView({block:'start'});
+    if(!heading)return;
+    unit=Number(a.slice(-1));
+    anchor='';
+    saveStudy();
+    heading.focus({preventScroll:true});
+    restoreAnchor();
     return;
   }
   const r=state.round;
@@ -1290,6 +1376,7 @@ root.addEventListener('click',e=>{
   if(!/^[ABCD]$/.test(a))window.scrollTo(0,0);
 });
 draw();
+if(!root.hidden)restoreAnchor();
 })();
 
 </script>
