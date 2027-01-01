@@ -202,6 +202,22 @@ details.card[open] > summary::after { content: '－'; }
   .cloze-dialog { padding: 11px; }
   .blank { min-height: 44px; }
 }
+.insights summary span { margin-left:auto; font-size:.8rem; color:var(--muted); }
+.filters { display:flex; gap:8px; flex-wrap:wrap; }
+.filters select { border:1px solid; border-radius:8px; background:white; font:inherit; font-size:.85rem; padding:8px; }
+.filters .ghost { margin-left:auto; background:var(--ink); color:white; }
+#records { max-height:55vh; overflow:auto; }
+#records article { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:12px 5px; border-top:1px solid #ddd; overflow-wrap:anywhere; font-size:.9rem; }
+#records article > div:last-child { text-align:right; }
+#records strong { font-size:1rem; }
+.hit { color:var(--green); }
+.miss { color:var(--red); }
+@media(max-width:480px) {
+  #records article { grid-template-columns:1fr; }
+  #records article > div:last-child { text-align:left; }
+  .filters > * { flex:auto; }
+  .insights summary { font-size:.9rem; }
+}
 </style>
 </head>
 <body>
@@ -385,6 +401,130 @@ function poolFor(mode) {
   return [];
 }
 
+const LS_DETAIL = 'english-review.v1.word-details';
+let details = {};
+const fieldsNote = '仅统计升级或重置后的单词翻译。旧累计分数保留在 overall，无法分配给各词。错题本可单独清空，含旧记录，不计入逐词次数。';
+function readDetails() {
+  const saved = loadJSON(LS_DETAIL, {});
+  const valid = {};
+  for (const {id} of WORDS) {
+    const r = saved?.[id];
+    if (r && Number.isSafeInteger(r.attempts) && r.attempts > 0 &&
+        Number.isSafeInteger(r.correct) && r.correct >= 0 && r.correct <= r.attempts &&
+        Array.isArray(r.recent) && r.recent.length === Math.min(8, r.attempts) &&
+        r.recent.every(x => typeof x === 'boolean') &&
+        Number.isSafeInteger(r.lastAt) && r.lastAt > 0 && r.lastAt < 8640000000000000)
+      valid[id] = {attempts:r.attempts, correct:r.correct, recent:r.recent, lastAt:r.lastAt};
+  }
+  return valid;
+}
+function streak(r) {
+  return r ? r.recent.length - 1 - r.recent.lastIndexOf(false) : 0;
+}
+function recordAnswer(id, right) {
+  const r = details[id] || {attempts:0, correct:0, recent:[]};
+  details[id] = {attempts:r.attempts+1, correct:r.correct+Number(right),
+    recent:r.recent.concat(right).slice(-8), lastAt:Date.now()};
+  saveJSON(LS_DETAIL, details);
+  return streak(details[id]);
+}
+
+// A new miss shortens the interval. After three successes only base coverage remains.
+function priority(id, now = Date.now()) {
+  const r = details[id], book = wrongBook[id];
+  if (!book && (!r || r.attempts === r.correct)) return 0;
+  const run = streak(r);
+  if (run >= 3) return 0;
+  const misses = Math.max(book?.n || 0, r ? r.attempts-r.correct : 0);
+  const age = Math.max(0, now - (book?.ts || r?.lastAt || 0));
+  const recentMisses = r?.recent.filter(x => !x).length || 0;
+  return (2 + Math.min(6, misses) + recentMisses + 4/(1+age/86400000)) / (2 ** run);
+}
+function orderPool(pool) {
+  const now = Date.now(), review = [], fresh = [], other = [];
+  for (const w of shuffle(pool)) {
+    if (priority(w.id, now)) review.push(w);
+    else (details[w.id] ? other : fresh).push(w);
+  }
+  review.sort((a,b) => priority(a.id,now)-priority(b.id,now));
+  const ordered = [];
+  while (review.length || fresh.length) {
+    if (review.length) ordered.push(review.pop());
+    if (fresh.length) ordered.push(fresh.pop());
+  }
+  ordered.push(...other);
+  // Avoid repeating the last recorded answer across restarts if possible.
+  const last = Object.keys(details).sort((a,b) => details[b].lastAt-details[a].lastAt)[0];
+  if (ordered.length > 1 && ordered[0].id === last)
+    [ordered[0],ordered[1]] = [ordered[1],ordered[0]];
+  return ordered;
+}
+function scheduleReview(word) {
+  if (state.mode !== 'all') return;
+  const weight = priority(word.id);
+  if (!weight || state.queue.filter(w => w.id === word.id).length >= 4) return;
+  const gap = Math.max(3, Math.ceil(48/weight));
+  const at = state.index + gap + 1;
+  if (at <= state.queue.length) state.queue.splice(at,0,word);
+}
+function wordRows() {
+  return WORDS.map(({id,w,g}) => {
+    const {attempts,correct,recent,lastAt} = details[id] || {attempts:0,correct:0,recent:[],lastAt:null};
+    const accuracy = attempts ? correct/attempts : null;
+    const status = !attempts ? '未练' : attempts < 3 ? '样本不足' :
+      recent.slice(-3).includes(false) ? '薄弱' : '近期稳定';
+    const b = wrongBook[id];
+    return {id,word:w,meaning:g,attempts,correct,wrong:attempts-correct,accuracy,recent,lastAt,status,
+      wrongBook:b ? {count:b.n,lastWrongAt:b.ts || null} : null};
+  });
+}
+function downloadStats() {
+  const words = wordRows();
+  const report = {schema:'english-review.words.v1', exportedAt:new Date().toISOString(),
+    note:fieldsNote, overall:{...stats}, words};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  const a = document.createElement('a');
+  a.download = 'english-words-'+report.exportedAt.slice(0,10)+'.json';
+  a.href = url;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+const categories = ['薄弱','样本不足','未练','近期稳定'];
+function statsPanel() {
+  const rows = wordRows();
+  return `<details class="card insights">
+    <summary>逐词统计与导出 <span>已练 ${Object.keys(details).length} / ${WORDS.length}</span></summary>
+    <p class="small">${fieldsNote} 未练指没有新记录，1–2 次为样本不足，满 3 次且最近 3 次有错为薄弱。</p>
+    <div class="filters">
+      <select id="category" aria-label="筛选练习状态"><option value="">全部状态</option>
+      ${categories.map(c=>`<option value="${c}">${c} · ${rows.filter(r=>r.status===c).length}</option>`).join('')}</select>
+      <select id="ordering" aria-label="统计排序"><option value="status">薄弱优先</option><option value="accuracy">正确率从低到高</option><option value="wrong">错误最多</option><option value="attempts">练习最多</option><option value="lastAt">最近练习</option><option value="word">字母顺序</option></select>
+      <button class="ghost" data-action="export">导出全部 JSON</button>
+    </div>
+    <p class="small">只下载到本机，可自行交给助手分析。最近 8 次从左到右，右侧最新。时间为最近作答时间。</p>
+    <div id="records" tabindex="0" aria-label="逐词记录"></div>
+  </details>`;
+}
+function showRows() {
+  const by = document.querySelector('#ordering').value;
+  const category = document.querySelector('#category').value;
+  const rows = wordRows().filter(r => !category || category === r.status);
+  rows.sort((a,b) => {
+    if (by === 'status') return categories.indexOf(a.status)-categories.indexOf(b.status) || b.wrong-a.wrong;
+    if (by === 'word') return a.word.localeCompare(b.word,'en');
+    if (by === 'accuracy') return (a.accuracy ?? 2)-(b.accuracy ?? 2);
+    return b[by]-a[by];
+  });
+  const box = document.querySelector('#records');
+  box.scrollTop = 0;
+  box.innerHTML = rows.map(r => `<article>
+    <div><strong>${esc(r.word)}</strong> <span class="chip ${r.status==='薄弱'?'warn':'soft'}">${r.status}</span>
+    ${r.wrongBook ? '<small>错题本</small>' : ''}<div class="small">${esc(r.meaning)}</div></div>
+    <div>练 ${r.attempts} · 对 ${r.correct} · 错 ${r.wrong} · <b>${accuracyStr(r.attempts,r.correct)}</b>
+    <div>${r.recent.map(x=>x?'<b class="hit">✓</b>':'<b class="miss">✗</b>').join(' ')}</div>
+    <div class="small">${r.lastAt ? new Date(r.lastAt).toLocaleString('zh-CN') : '暂无作答时间'}</div></div>
+    </article>`).join('') || '<p>没有符合条件的词。</p>';
+}
 function startRound(mode) {
   const pool = poolFor(mode);
   if (!pool.length) {
@@ -396,7 +536,7 @@ function startRound(mode) {
   }
   state.mode = mode;
   state.roundName = mode === 'wrong' ? '只练错题' : '全部单词';
-  state.queue = shuffle(pool);
+  state.queue = orderPool(pool);
   state.index = 0;
   state.session = { answered: 0, correct: 0 };
   state.screen = 'quiz';
@@ -422,6 +562,7 @@ function answer(choice) {
   state.selected = choice;
   state.session.answered++;
   stats.answered++;
+  const run = recordAnswer(word.id, right);
   if (right) {
     state.session.correct++;
     stats.correct++;
@@ -431,18 +572,15 @@ function answer(choice) {
     const prev = wrongBook[word.id] ? wrongBook[word.id].n : 0;
     wrongBook[word.id] = { n: prev + 1, ts: Date.now() };
     saveJSON(LS_WRONG, wrongBook);
-    state.lastNote = prev > 0 ? '已加入错题本（该词累计答错 ' + (prev + 1) + ' 次）' : '已加入错题本';
-  } else if (state.mode === 'wrong') {
-    if (wrongBook[word.id]) {
-      delete wrongBook[word.id];
-      saveJSON(LS_WRONG, wrongBook);
-      state.lastNote = '答对了，已从错题本移出';
-    } else {
-      state.lastNote = '答对了';
-    }
+    state.lastNote = prev > 0 ? '已加入错题本（本次入本以来答错 ' + (prev + 1) + ' 次）' : '已加入错题本';
+  } else if (wrongBook[word.id] && run >= 3) {
+    delete wrongBook[word.id];
+    saveJSON(LS_WRONG, wrongBook);
+    state.lastNote = '连续答对 3 次，已从错题本移出';
   } else {
-    state.lastNote = '答对了';
+    state.lastNote = wrongBook[word.id] ? '已连对 ' + run + ' / 3 次，继续巩固' : '答对了';
   }
+  scheduleReview(word);
   render();
   const nb = document.querySelector('.next-btn');
   if (nb) { try { nb.focus({ preventScroll: true }); } catch (e) { nb.focus(); } }
@@ -508,12 +646,13 @@ function renderHome() {
     + '</section>'
     + '<section class="range-list" aria-label="练习范围">'
     + '<button class="range primary" data-action="start-all">'
-    + '<span class="range-main"><span class="r-title">练习全部单词</span><span class="r-sub">' + WORDS.length + ' 题 · 收录 ' + DATA.meta.totalEntries + ' 条词条（' + DATA.meta.pendingCount + ' 条 OCR 待核不出题）</span></span>'
+    + '<span class="range-main"><span class="r-title">练习全部单词</span><span class="r-sub">' + WORDS.length + ' 题起 · 错词间隔加练 · 收录 ' + DATA.meta.totalEntries + ' 条词条（' + DATA.meta.pendingCount + ' 条 OCR 待核不出题）</span></span>'
     + '<span class="arrow" aria-hidden="true">→</span></button>'
     + '<button class="range" data-action="start-wrong"' + (wc ? '' : ' disabled') + '>'
-    + '<span class="range-main"><span class="r-title">只练错题</span><span class="r-sub">' + (wc ? '错题本 ' + wc + ' 词 · 重练错题' : '错题本为空 · 答错会自动收录') + '</span></span>'
+    + '<span class="range-main"><span class="r-title">只练错题</span><span class="r-sub">' + (wc ? '错题本 ' + wc + ' 词 · 连对 3 次自动移出' : '错题本为空 · 答错会自动收录') + '</span></span>'
     + '<span class="arrow" aria-hidden="true">→</span></button>'
     + '</section>'
+    + statsPanel()
     + wrongHtml
     + pendingHtml
     + '<footer class="home-foot">'
@@ -560,7 +699,7 @@ function renderQuiz() {
   return '<header class="quiz-top">'
     + '<button class="ghost" data-action="home">← 首页</button>'
     + '<div class="quiz-mode" title="' + esc(state.roundName) + '">' + esc(state.roundName) + '</div>'
-    + '<button class="ghost" data-action="reset" title="清零累计统计并重新开始本轮（错题本保留）">重置进度</button>'
+    + '<button class="ghost" data-action="reset" title="清零累计和逐词统计并重新开始本轮（错题本保留）">重置进度</button>'
     + '</header>'
     + '<div class="progress-wrap">'
     + '<div class="progress-row"><span>第 <b>' + (state.index + 1) + '</b> / ' + total + ' 题</span>'
@@ -624,7 +763,7 @@ function render() {
   if (state.screen === 'home') {
     saveJSON(LS_ROUND, null);
   } else {
-    saveJSON(LS_ROUND, { ...state, queue: state.queue.map(word => word.id) });
+    saveJSON(LS_ROUND, { ...state, adaptive: true, queue: state.queue.map(word => word.id) });
   }
   if (state.screen === 'home') app.innerHTML = renderHome();
   else if (state.screen === 'quiz') app.innerHTML = renderQuiz();
@@ -656,9 +795,11 @@ function askConfirm(msg) {
 function resetProgress() {
   const inQuiz = state.screen === 'quiz';
   const ok = askConfirm(inQuiz
-    ? '重置进度？累计已练题数和正确率会清零，本轮将从第 1 题重新开始；错题本保留。'
-    : '重置进度？累计已练题数和正确率会清零；错题本保留。');
+    ? '重置进度？累计和逐词统计会清零，本轮将从第 1 题重新开始；错题本保留。'
+    : '重置进度？累计和逐词统计会清零；错题本保留。');
   if (!ok) return;
+  details = {};
+  saveJSON(LS_DETAIL, details);
   stats = { answered: 0, correct: 0 };
   saveJSON(LS_STATS, stats);
   if (inQuiz) {
@@ -691,7 +832,8 @@ function onClick(e) {
   const btn = t && t.closest ? t.closest('[data-action]') : null;
   if (!btn) return;
   const action = btn.dataset.action;
-  if (action === 'start-all') startRound('all');
+  if (action === 'export') downloadStats();
+  else if (action === 'start-all') startRound('all');
   else if (action === 'start-wrong') startRound('wrong');
   else if (action === 'answer') answer(Number(btn.dataset.choice));
   else if (action === 'next') next();
@@ -721,8 +863,13 @@ function onKeyDown(e) {
 function restoreRound() {
   const round = loadJSON(LS_ROUND, null);
   if (!round || !['quiz', 'result'].includes(round.screen) || !['group', 'all', 'wrong'].includes(round.mode)) return;
-  if (!Array.isArray(round.queue) || round.queue.some(id => !WORD_BY_ID.has(id))
-      || new Set(round.queue).size !== round.queue.length) return;
+  if (!Array.isArray(round.queue) || round.queue.some(id => !WORD_BY_ID.has(id))) return;
+  const counts = new Map();
+  const limit = round.adaptive === true && round.mode === 'all' ? 4 : 1;
+  for (const id of round.queue) {
+    counts.set(id, (counts.get(id) || 0) + 1);
+    if (counts.get(id) > limit) return;
+  }
   if (!Number.isInteger(round.index) || round.index < 0 || round.index >= round.queue.length) return;
   const queue = round.queue.map(id => WORD_BY_ID.get(id));
   const word = queue[round.index];
@@ -741,11 +888,18 @@ function restoreRound() {
   Object.assign(state, round, { queue, session, roundName });
 }
 function boot() {
+  details = readDetails();
   restoreRound();
   wrongBook = sanitizeWrong(loadJSON(LS_WRONG, {}));
   stats = sanitizeStats(loadJSON(LS_STATS, { answered: 0, correct: 0 }));
   const app = document.getElementById('app');
   app.addEventListener('click', onClick);
+  app.addEventListener('toggle', e => {
+    if (e.target.matches('.insights') && e.target.open && e.target.isConnected) showRows();
+  }, true);
+  app.addEventListener('change', e => {
+    if (e.target.matches('#category,#ordering')) showRows();
+  });
   document.addEventListener('keydown', onKeyDown);
   render();
 }
