@@ -225,6 +225,7 @@ html{scroll-padding-top:64px}
 .mode-nav{grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;top:0;z-index:2;margin-bottom:16px}
 .cloze-switch{margin:12px 0 0;justify-content:flex-start}
 .cloze-view-switch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#cloze:has(.study-passage) .cloze-view-switch{position:sticky;top:56px;z-index:1;background:var(--bg);padding:4px 0}
 .cloze-view-switch button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
 .study-passage strong{color:#000;font-weight:800}
 @media(prefers-color-scheme:dark){
